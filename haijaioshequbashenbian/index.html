@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haijaio社区_邻里生活分享平台_真实同城兴趣交流</title>
+<meta name="description" content="haijaio社区是一个以邻里互助、真实生活分享与同城兴趣交流为核心的社区平台，汇聚本地资讯、线下活动与便民服务，让面对面连接更轻松。">
+<meta name="keywords" content="haijaio社区,同城社区,邻里互助,兴趣交流,社区活动,本地资讯">
+<meta name="theme-color" content="#1f6f6a">
+<link rel="canonical" href="https://www.haijaio.example/">
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"WebSite",
+"name":"haijaio社区",
+"url":"https://www.haijaio.example/",
+"description":"haijaio社区是聚焦邻里互助与本地生活分享的同城社区平台。",
+"inLanguage":"zh-CN",
+"potentialAction":{
+"@type":"SearchAction",
+"target":"https://www.haijaio.example/search?q={search_term_string}",
+"query-input":"required name=search_term_string"
+}
+}
+</script>
+<style>
+:root{
+--brand:#1f6f6a;
+--brand-dark:#154f4b;
+--brand-soft:#e3f2f0;
+--accent:#e2843d;
+--accent-soft:#fdf0e3;
+--ink:#1b2b2e;
+--ink-soft:#4f6367;
+--line:#d8e4e3;
+--bg:#f6faf9;
+--white:#ffffff;
+--radius:16px;
+--shadow:0 10px 30px rgba(21,79,75,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+margin:0;
+font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+color:var(--ink);
+background:var(--bg);
+line-height:1.75;
+font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3{line-height:1.35;margin:0;}
+button{font:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+::selection{background:var(--brand-soft);color:var(--brand-dark);}
+.wrap{width:min(1160px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:1rem;top:1rem;}
+
+/* header */
+.site-head{
+position:sticky;top:0;z-index:60;
+background:rgba(246,250,249,.92);
+backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+font-size:1.35rem;font-weight:700;letter-spacing:.5px;color:var(--brand-dark);
+display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block;}
+.nav{margin-left:auto;}
+.nav ul{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.nav a{
+font-size:.95rem;color:var(--ink-soft);padding:.35rem .2rem;position:relative;transition:color .2s;
+}
+.nav a::after{
+content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--brand);transition:width .25s;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--brand-dark);}
+.nav a:hover::after{width:100%;}
+.nav-toggle{
+display:none;background:var(--white);border:1px solid var(--line);border-radius:10px;
+padding:.45rem .7rem;color:var(--brand-dark);font-size:.9rem;
+}
+
+/* hero */
+.hero{
+background:linear-gradient(150deg,#e6f4f2 0%,#f6faf9 45%,#fdf0e3 100%);
+padding:clamp(2.5rem,6vw,4.6rem) 0;
+border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+.badge{
+display:inline-block;background:var(--white);border:1px solid var(--line);color:var(--brand-dark);
+font-size:.8rem;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;box-shadow:var(--shadow);
+}
+.hero h1{font-size:clamp(1.9rem,4.2vw,2.9rem);color:var(--brand-dark);letter-spacing:-.5px;}
+.hero h1 em{font-style:normal;color:var(--accent);}
+.hero p.lead{color:var(--ink-soft);font-size:1.05rem;margin:1rem 0 1.6rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+padding:.75rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;
+border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,111,106,.28);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);}
+.btn-ghost{background:var(--white);color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);}
+.hero-figure{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;}
+.hero-stats div{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:.9rem;text-align:center;}
+.hero-stats strong{display:block;font-size:1.35rem;color:var(--brand);}
+.hero-stats small{color:var(--ink-soft);font-size:.82rem;}
+
+/* sections */
+section{padding:clamp(2.6rem,5vw,4.2rem) 0;}
+.sec-head{max-width:46em;margin-bottom:2rem;}
+.sec-head h2{font-size:clamp(1.4rem,3vw,2rem);color:var(--brand-dark);}
+.sec-head h2::before{
+content:"";display:inline-block;width:1.6rem;height:.25rem;background:var(--accent);
+border-radius:2px;margin-right:.6rem;vertical-align:.35rem;
+}
+.sec-head p{color:var(--ink-soft);margin:.7rem 0 0;}
+.alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* feature cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.card{
+background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfdedb;}
+.card h3{font-size:1.08rem;color:var(--brand-dark);margin-bottom:.5rem;}
+.card p{color:var(--ink-soft);font-size:.94rem;margin:0;}
+.card .ico{
+width:2.6rem;height:2.6rem;border-radius:12px;background:var(--brand-soft);color:var(--brand);
+display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;margin-bottom:.9rem;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;}
+.chip{
+background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;
+font-size:.88rem;color:var(--ink-soft);transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.topic{
+background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.topic:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.topic img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.topic-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.tag{
+align-self:flex-start;background:var(--accent-soft);color:#9a5620;font-size:.74rem;
+padding:.15rem .6rem;border-radius:999px;font-weight:600;
+}
+.topic h3{font-size:1.02rem;color:var(--brand-dark);}
+.topic p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+.topic-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:#7b8e91;}
+.like-btn{
+background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;
+font-size:.82rem;color:var(--ink-soft);transition:all .2s;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.like-btn.liked{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* timeline */
+.timeline{display:grid;gap:1rem;border-left:2px dashed #bfdedb;padding-left:1.4rem;margin-left:.4rem;}
+.tl-item{position:relative;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;}
+.tl-item::before{
+content:"";position:absolute;left:-1.85rem;top:1.4rem;width:.7rem;height:.7rem;border-radius:50%;
+background:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);
+}
+.tl-item time{font-size:.8rem;color:var(--accent);font-weight:600;letter-spacing:.5px;}
+.tl-item h3{font-size:1rem;color:var(--brand-dark);margin:.25rem 0 .3rem;}
+.tl-item p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+/* search + list */
+.search-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.search-row input{
+flex:1 1 16rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;
+background:var(--white);color:var(--ink);font-size:.95rem;
+}
+.search-row input::placeholder{color:#93a5a8;}
+.search-row button{
+padding:.7rem 1.4rem;border-radius:12px;border:none;background:var(--brand);color:#fff;font-weight:600;
+}
+.search-row button:hover{background:var(--brand-dark);}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.note{
+background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;
+display:flex;flex-direction:column;gap:.5rem;
+}
+.note h3{font-size:1rem;color:var(--brand-dark);}
+.note p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+.note-foot{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:#7b8e91;margin-top:auto;}
+.note-foot .save-btn{
+background:none;border:1px solid var(--line);border-radius:999px;padding:.22rem .75rem;color:var(--ink-soft);
+}
+.note-foot .save-btn.saved{background:var(--accent-soft);border-color:var(--accent);color:#9a5620;}
+.empty{text-align:center;color:var(--ink-soft);padding:2rem 0;font-size:.95rem;}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;max-width:56rem;}
+details{
+background:var(--white);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.2rem;
+transition:border-color .2s;
+}
+details[open]{border-color:#bfdedb;}
+summary{
+cursor:pointer;font-weight:600;color:var(--brand-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"＋";color:var(--brand);font-size:1.1rem;transition:transform .2s;}
+details[open] summary::after{content:"－";}
+details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.93rem;}
+
+/* cta */
+.cta{
+background:linear-gradient(135deg,#1f6f6a,#14524e);color:#eaf6f5;border-radius:24px;
+padding:clamp(1.8rem,5vw,3rem);display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff;font-size:clamp(1.35rem,3vw,1.9rem);}
+.cta p{color:#c6e6e3;margin:.8rem 0 1.4rem;font-size:.96rem;}
+.cta .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.22);}
+.cta-media{border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.28);}
+
+/* footer */
+.site-foot{background:#123a37;color:#bcd8d5;padding:2.6rem 0 1.4rem;margin-top:0;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+.foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+.foot-grid p{font-size:.9rem;margin:0 0 .8rem;}
+.foot-grid li{margin-bottom:.45rem;font-size:.9rem;}
+.foot-grid a:hover{color:#fff;text-decoration:underline;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+
+/* toast + top */
+.toast{
+position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);opacity:0;pointer-events:none;
+background:#123a37;color:#eaf6f5;padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;
+transition:opacity .25s,transform .25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+position:fixed;right:1.1rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;
+background:var(--brand);color:#fff;border:none;font-size:1.1rem;box-shadow:0 8px 20px rgba(31,111,106,.35);
+opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);}
+
+/* responsive */
+@media (max-width:1024px){
+.grid-3,.topic-grid{grid-template-columns:repeat(2,1fr);}
+.hero-grid{grid-template-columns:1fr;gap:2rem;}
+.hero-figure{order:-1;}
+.cta{grid-template-columns:1fr;}
+.foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+.nav-toggle{display:inline-flex;margin-left:auto;}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--white);
+border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:.8rem 1rem;}
+.nav.open{display:block;}
+.nav ul{flex-direction:column;gap:.2rem;}
+.nav a{display:block;padding:.6rem .3rem;font-size:1rem;}
+.head-inner{position:relative;}
+.grid-3,.topic-grid,.notes,.hero-stats{grid-template-columns:1fr;}
+.hero-stats{gap:.7rem;}
+.timeline{padding-left:1.1rem;}
+.tl-item::before{left:-1.55rem;}
+.foot-grid{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+.hero-stats strong{font-size:1.15rem;}
+.btn{width:100%;}
+.hero-actions{flex-direction:column;}
+}
+@media (prefers-reduced-motion:reduce){
+*{transition:none!important;animation:none!important;scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+<div class="wrap head-inner">
+<a class="logo" href="#top"><span class="dot"></span>haijaio社区</a>
+<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单</button>
+<nav class="nav" id="primaryNav" aria-label="主导航">
+<ul>
+<li><a href="#about">社区简介</a></li>
+<li><a href="#services">核心服务</a></li>
+<li><a href="#topics">热门话题</a></li>
+<li><a href="#news">社区动态</a></li>
+<li><a href="#notes">生活笔记</a></li>
+<li><a href="#faq">常见问答</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+<div class="wrap hero-grid">
+<div>
+<span class="badge">同城 · 邻里 · 兴趣 · 互助</span>
+<h1><em>haijaio社区</em>，把身边的邻居变成真正的熟人</h1>
+<p class="lead">haijaio社区是一个以邻里互助、真实生活分享和同城兴趣交流为核心的社区平台。在这里，你可以发布楼下菜摊的新鲜事，也可以为一台旧缝纫机找到下一个主人；可以约上一场周末晨跑，也能在紧急时刻喊一嗓子就有人响应。我们相信，好的社区不在远方，就在楼下三百米。</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#services">了解社区服务</a>
+<a class="btn btn-ghost" href="#topics">看看大家都在聊什么</a>
+</div>
+<div class="hero-stats">
+<div><strong>128万+</strong><small>注册邻里成员</small></div>
+<div><strong>3.6万场</strong><small>年度线下活动</small></div>
+<div><strong>92.4%</strong><small>互助请求响应率</small></div>
+</div>
+</div>
+<figure class="hero-figure">
+<img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=70" alt="haijaio社区成员在社区花园里围坐交流的邻里活动场景" loading="eager">
+</figure>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<div class="sec-head">
+<h2>关于 haijaio社区</h2>
+<p>我们从一条真实的老街道出发，试图重建一种不依赖算法、而依赖信任的社区关系。</p>
+</div>
+<div class="grid-3">
+<article class="card">
+<div class="ico">壹</div>
+<h3>以街区为单位建立信任</h3>
+<p>haijaio社区的注册以街道、小区和楼栋为基本单位，成员之间默认共享同一片生活半径。当你知道对面楼的邻居是谁，借一把梯子、代收一次快递、照看一会儿孩子，都变得自然而不必犹豫。</p>
+</article>
+<article class="card">
+<div class="ico">贰</div>
+<h3>真实身份才能带来真实回应</h3>
+<p>社区鼓励成员完成邻里实名认证，认证后的成员可以发起求助、组织活动、开设兴趣小组。身份可核对，是haijaio社区区别于开放广场型平台的根本：每一条留言背后，都是一个可以被找到的人。</p>
+</article>
+<article class="card">
+<div class="ico">叁</div>
+<h3>把线上讨论落到线下见面</h3>
+<p>我们始终认为文字只是起点。haijaio社区把每一次兴趣讨论都尽量引导到一场真实的见面：一次读书会、一场羽毛球友谊赛、一节手作体验课，让关系从屏幕里走出来，变成一起吃过饭的人。</p>
+</article>
+<article class="card">
+<div class="ico">肆</div>
+<h3>让生活服务回到熟人逻辑</h3>
+<p>修水管、配钥匙、上门收纳、宠物临时寄养——这些高频小事在haijaio社区由邻居推荐、邻居接单。推荐来自真实使用体验，价格公开在帖子下方，不再需要反复比价与猜疑。</p>
+</article>
+<article class="card">
+<div class="ico">伍</div>
+<h3>社区内容由邻居共同维护</h3>
+<p>每一条带广告性质的内容都必须标注，每一次不当发言都接受邻里评议。haijaio社区的内容秩序不依赖单一审核入口，而由街区管理员、兴趣小组组长和普通成员共同协商，形成看得见的社区公约。</p>
+</article>
+<article class="card">
+<div class="ico">陆</div>
+<h3>关注老人与孩子的身边需求</h3>
+<p>在haijaio社区的日常帖子里，最多的求助与最温暖的回应都与老人和孩子有关。搭把手拎菜上楼、帮忙接一次放学的孩子、陪诊陪聊、共享一辆儿童推车，这些细小的善意构成了社区最坚实的底色。</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="services" class="alt">
+<div class="wrap">
+<div class="sec-head">
+<h2>haijaio社区的核心服务</h2>
+<p>围绕“住得舒适、过得开心、遇事有人”三件事，我们把平台能力拆成六个常用入口。</p>
+</div>
+<div class="grid-3">
+<article class="card">
+<div class="ico">邻</div>
+<h3>邻里互助站</h3>
+<p>发布借还物品、代收代取、临时照看、意见求助等请求，系统会按距离与标签推送至附近成员。互助站同时记录每一笔帮助，形成可视化的邻里信任档案。</p>
+</article>
+<article class="card">
+<div class="ico">活</div>
+<h3>同城活动日历</h3>
+<p>社区活动按月排期，涵盖晨跑团、亲子手工、旧物交换市集、公益义诊、电影放映等类型。每场活动设有名额与候补队列，报名成功会同步生成行程提醒。</p>
+</article>
+<article class="card">
+<div class="ico">趣</div>
+<h3>兴趣小组广场</h3>
+<p>从篆刻、钩针到攀岩、爵士乐鉴赏，兴趣小组由成员自建、自管。小组内可以发起话题、共享资源清单，也可以在组织者带领下申请线下场地支持。</p>
+</article>
+<article class="card">
+<div class="ico">便</div>
+<h3>便民生活服务</h3>
+<p>集合了经过邻里验证的家政、维修、搬运、宠物照护、上门教学等服务者。服务者主页展示真实评价与服务范围，沟通、预约、评价均在平台内完成以便追溯。</p>
+</article>
+<article class="card">
+<div class="ico">讯</div>
+<h3>本地生活资讯</h3>
+<p>菜场价格波动、道路施工绕行、图书馆新书上架、社区食堂菜单更新、雨天积水点提醒——这些信息由驻地成员第一时间发布，比任何新闻客户端都更贴近日常生活。</p>
+</article>
+<article class="card">
+<div class="ico">议</div>
+<h3>社区议事厅</h3>
+<p>停车位规划、楼道杂物清理、绿化带改造等事项，可以在议事厅发起讨论与投票。haijaio社区希望把公共事务的讨论前置，让方案在实施之前就被邻居们看过一遍。</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="topics">
+<div class="wrap">
+<div class="sec-head">
+<h2>正在发生的社区话题</h2>
+<p>点击标签即可筛选你关心的方向，看看同一街区的人今天在聊些什么。</p>
+</div>
+<div class="filter-bar" id="filterBar" role="tablist" aria-label="话题筛选">
+<button class="chip active" data-filter="all" role="tab" aria-selected="true">全部</button>
+<button class="chip" data-filter="life" role="tab" aria-selected="false">生活日常</button>
+<button class="chip" data-filter="share" role="tab" aria-selected="false">物品共享</button>
+<button class="chip" data-filter="sport" role="tab" aria-selected="false">运动健康</button>
+<button class="chip" data-filter="culture" role="tab" aria-selected="false">文艺手作</button>
+<button class="chip" data-filter="care" role="tab" aria-selected="false">邻里照护</button>
+</div>
+<div class="topic-grid" id="topicGrid">
+<article class="topic" data-cat="life">
+<img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=70" alt="清晨社区菜市场里摊主整理新鲜蔬菜的生活场景" loading="lazy">
+<div class="topic-body">
+<span class="tag">生活日常</span>
+<h3>东山菜场本周价格播报</h3>
+<p>西红柿每斤回落至三元二，本地小青菜延续低价，活鱼摊位新增腌制服务。摊主老陈说，周三上午去人最少。</p>
+<div class="topic-meta">
+<span>3 小时前 · 樟树里</span>
+<button class="like-btn" data-like aria-pressed="false">♡ 128</button>
+</div>
+</div>
+</article>
+<article class="topic" data-cat="share">
+<img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=70" alt="邻里共享储物架上摆放整齐的工具与生活用品" loading="lazy">
+<div class="topic-body">
+<span class="tag">物品共享</span>
+<h3>共享工具箱第二期补货完成</h3>
+<p>电钻、水平尺、折叠梯、雨靴都已补齐，借用时长调整为四十八小时，归还时请擦净并放回原格。</p>
+<div class="topic-meta">
+<span>昨天 · 榕树公寓</span>
+<button class="like-btn" data-like aria-pressed="false">♡ 96</button>
+</div>
+</div>
+</article>
+<article class="topic" data-cat="sport">
+<img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=70" alt="社区跑道上一群邻居迎着晨光慢跑" loading="lazy">
+<div class="topic-body">
+<span class="tag">运动健康</span>
+<h3>周末晨跑团招募第七期成员</h3>
+<p>路线沿河堤往返五公里，配速分快慢两队，起点设在社区北门，六点半准时出发，提供热水与拉伸指导。</p>
+<div class="topic-meta">
+<span>2 天前 · 河堤绿道</span>
+<button class="like-btn" data-like aria-pressed="false">♡ 173</button>
+</div>
+</div>
+</article>
+<article class="topic" data-cat="culture">
+<img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=70" alt="社区手作课堂上成员正在学习篆刻与印泥制作" loading="lazy">
+<div class="topic-body">
+<span class="tag">文艺手作</span>
+<h3>篆刻小组开放体验名额</h3>
+<p>零基础可参加，工具由小组统一准备，本次主题为“平安”二字的阳文印，作品可当场带走。</p>
+<div class="topic-meta">
+<span>3 天前 · 榕树公寓</span>
+<button class="like-btn" data-like aria-pressed="false">♡ 84</button>
+</div>
+</div>
+</article>
+<article class="topic" data-cat="care">
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=70" alt="志愿者陪同社区老人外出散步的邻里照护场景" loading="lazy">
+<div class="topic-body">
+<span class="tag">邻里照护</span>
+<h3>陪诊志愿者排班表已更新</h3>
+<p>本月新增周三、周五两个上午时段，可协助挂号取药。需要陪同的家庭请提前两天在互助站登记。</p>
+<div class="topic-meta">
+<span>5 天前 · 樟树里</span>
+<button class="like-btn" data-like aria-pressed="false">♡ 211</button>
+</div>
+</div>
+</article>
+<article class="topic" data-cat="life">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="社区旧物交换市集上摆满整齐的衣物与书籍" loading="lazy">
+<div class="topic-body">
+<span class="tag">生活日常</span>
+<h3>旧物交换市集摊位分布图</h3>
+<p>共设三十六摊，衣物区、书籍区、儿童玩具区与绿植区依次排开，带三件以上物品者优先安排靠前位置。</p>
+<div class="topic-meta">
+<span>6 天前 · 社区广场</span>
+<button class="like-btn" data-like aria-pressed="false">♡ 67</button>
+</div>
+</div>
+</article>
+</div>
+<p class="empty" id="topicEmpty" hidden>这个方向暂时还没有新帖，换个标签看看吧。</p>
+</div>
+</section>
+
+<section id="news" class="alt">
+<div class="wrap">
+<div class="sec-head">
+<h2>haijaio社区近期动态</h2>
+<p>活动、改造、公益与规则调整，这里记录社区正在发生的每一件实事。</p>
+</div>
+<div class="timeline">
+<article class="tl-item">
+<time datetime="2026-12-01">2026年12月1日</time>
+<h3>社区食堂推出冬季暖锅季菜单</h3>
+<p>为期三个月的冬季菜单正式上线，新增萝卜羊肉锅、菌菇豆腐锅与素什锦锅，午市供应时段延长至下午两点。常住居民凭社区卡可享固定折扣，老人与学龄儿童另有专属出品窗口。</p>
+</article>
+<article class="tl-item">
+<time datetime="2026-11-22">2026年11月22日</time>
+<h3>东侧门禁系统完成升级改造</h3>
+<p>东侧人行通道更换为刷脸与刷卡双模门禁，访客临时通行改为线上申请、邻里确认后放行。旧系统数据已全部迁移，首次使用需在物业处补充登记信息，改造后高峰时段通行效率提升明显。</p>
+</article>
+<article class="tl-item">
+<time datetime="2026-11-10">2026年11月10日</time>
+<h3>“邻里夜读”项目启动第九季</h3>
+<p>每晚八点到九点，社区活动室开放为安静阅读空间，不设讲解、不设打卡，只提供灯光、座椅与热水。参与者可自带书籍，也可从社区书架自由取阅，读完之后把感受写在书签上留给下一位读者。</p>
+</article>
+<article class="tl-item">
+<time datetime="2026-10-28">2026年10月28日</time>
+<h3>雨季积水点治理完成两处回访</h3>
+<p>西门辅道与三号楼主入口的排水改造经过两轮雨季检验，未再出现明显积水。居民在议事厅反馈的井盖异响问题已同步处理，下一阶段将把低洼点巡查纳入雨季前例行检查。</p>
+</article>
+<article class="tl-item">
+<time datetime="2026-10-15">2026年10月15日</time>
+<h3>社区公益义诊累计服务超两千人次</h3>
+<p>由三个兴趣小组联合发起的义诊项目，已完成四十六场，覆盖血压血糖检测、口腔检查、用药咨询与适当运动指导。医生志愿者均来自本街区居民，项目今年新增中医调理与康复动作教学两个方向。</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="notes">
+<div class="wrap">
+<div class="sec-head">
+<h2>生活笔记：邻居们写下的小经验</h2>
+<p>搜索关键词，筛选你需要的具体经验；收藏后可在个人中心统一查看。</p>
+</div>
+<div class="search-row">
+<label for="noteSearch" class="skip">搜索生活笔记</label>
+<input id="noteSearch" type="search" placeholder="试试搜索：收纳、维修、宠物、菜场…" autocomplete="off">
+<button type="button" id="noteSearchBtn">搜索</button>
+</div>
+<div class="notes" id="noteList">
+<article class="note" data-keywords="维修 水电 漏水 管道">
+<h3>跟着这四步自查小面积漏水</h3>
+<p>先关总阀看水表是否仍在转，再依次检查洗菜盆底部、地漏周边与热水器接口。如果只是软管接头渗水，缠两圈生料带大多能解决；若墙面已出现返潮，请尽快联系社区维修名录里的师傅上门，不要自行凿墙。</p>
+<div class="note-foot"><span>樟树里 · 陈师傅</span><button class="save-btn" data-save aria-pressed="false">收藏</button></div>
+</article>
+<article class="note" data-keywords="宠物 猫 寄养 外出 照护">
+<h3>出差三天，猫咪托付的靠谱方案</h3>
+<p>相比陌生寄养点，更推荐邻里上门喂养。准备分装好的猫粮、两套水碗、常用药品与猫砂盆位置图，把每日两次的喂食时间写清楚。交接时记得确认应急联系人，钥匙可交由楼栋管理员代为保管，结束后请及时取回。</p>
+<div class="note-foot"><span>榕树公寓 · 小满</span><button class="save-btn" data-save aria-pressed="false">收藏</button></div>
+</article>
+<article class="note" data-keywords="收纳 衣柜 换季 空间">
+<h3>换季衣柜整理，我把它压到两小时</h3>
+<p>按“常穿、少穿、已过季”三类把衣物摊在床上，直立折叠后按颜色由深到浅排入抽屉，当季衣物放在腰部到肩部之间的黄金高度。床品与羽绒服抽真空后放入高位储物格，鞋盒上贴标签注明内容，明年开柜不必翻找。</p>
+<div class="note-foot"><span>社区广场 · 林阿姨</span><button class="save-btn" data-save aria-pressed="false">收藏</button></div>
+</article>
+<article class="note" data-keywords="菜场 买菜 省钱 挑选 青菜">
+<h3>菜场收摊前一小时，哪些值得买</h3>
+<p>叶菜类可以挑但需当天吃完，根茎类如土豆、萝卜耐放且价格下降明显，豆腐与豆制品适合此时购入。不建议在收摊时大量购买贝类与切片肉品，温度与周转难保证。摊主之间会互相比价，来之前先问一句当天进价，基本能拿到实在价格。</p>
+<div class="note-foot"><span>东山菜场 · 老陈</span><button class="save-btn" data-save aria-pressed="false">收藏</button></div>
+</article>
+<article class="note" data-keywords="邻里 快递 代收 包裹">
+<h3>代收快递的几个礼貌约定</h3>
+<p>请对方代收前先通气，说明件数与大致到货时间；取件时主动带上自己的门牌信息，避免误拿；若包裹较大，可顺手帮对方把门口的旧纸箱带下楼。长期需要代收的，建议在互助站登记，由两到三位邻居轮流负责，不给单个人增加负担。</p>
+<div class="note-foot"><span>河堤绿道 · 阿哲</span><button class="save-btn" data-save aria-pressed="false">收藏</button></div>
+</article>
+<article class="note" data-keywords="运动 跑步 膝盖 拉伸 慢跑">
+<h3>慢跑后别急着坐下，这组拉伸更护膝</h3>
+<p>慢走三分钟让心率回落，再依次做小腿压墙、股四头肌拉伸、髋部绕环与腰背舒展，每个动作保持二十秒左右，左右各两轮。如果当天膝关节有钝痛，把配速降到能完整说话的程度，缩短里程并把落脚重心放在前脚掌过渡。</p>
+<div class="note-foot"><span>河堤绿道 · 周教练</span><button class="save-btn" data-save aria-pressed="false">收藏</button></div>
+</article>
+</div>
+<p class="empty" id="noteEmpty" hidden>没有找到相关笔记，换个关键词试试。</p>
+</div>
+</section>
+
+<section id="faq" class="alt">
+<div class="wrap">
+<div class="sec-head">
+<h2>关于 haijaio社区，你可能想问</h2>
+<p>下面是新成员最常提到的几个问题，点击即可展开查看。</p>
+</div>
+<div class="faq-list">
+<details open>
+<summary>加入 haijaio社区需要满足什么条件？</summary>
+<p>只要你在社区登记的实际居住地址位于平台覆盖的街区范围内，就可以注册。注册后完成一次邻里认证——可用门禁记录、水电缴费凭证或物业出具的居住证明——即可获得完整的互助、活动报名与议事投票权限。</p>
+</details>
+<details>
+<summary>互助请求如何保证双方的安全？</summary>
+<p>互助站仅向通过认证的成员开放发起与响应，每条请求都需填写具体时间、地点与内容描述。涉及上门服务时，系统会同时向双方推送对方的基础认证信息，并保留完整的沟通记录。平台不鼓励任何涉及金钱抵押或代垫大额费用的请求，遇到可疑情况可一键举报。</p>
+</details>
+<details>
+<summary>我的帖子可以申请删除吗，删除后影响积分吗？</summary>
+<p>可以。成员发布的帖子与评论在七天内可自行撤回，超过期限可提交删除申请，由街区管理员在两个工作日内处理。正常删除不会影响信用积分；若是被判定为违规内容后被删除，会按社区公约扣除相应积分并记录在案。</p>
+</details>
+<details>
+<summary>兴趣小组的组织者是投票选出来的吗？</summary>
+<p>小组初建时由发起人担任组长。满五十名成员后，小组每年至少进行一次组长确认，采用实名投票、过半即当选的方式。组长负责排期、场地申请与成员管理，但不掌握任何成员的个人隐私数据，也无法将小组转为商业用途。</p>
+</details>
+<details>
+<summary>便民服务中的价格纠纷如何处理？</summary>
+<p>所有服务者在主页公开基础报价区间，服务开始前双方需在平台内确认最终金额。若出现与确认金额不符的加价，成员可保留沟通记录提交投诉，平台会暂停该服务者的接单权限并进行核查，核实后将按托管规则处理退款并公示处理结果。</p>
+</details>
+<details>
+<summary>haijaio社区会收集哪些信息用于推荐？</summary>
+<p>平台仅使用街区、楼栋范围与成员自行选择的兴趣标签做内容推荐，不采集通讯录与短信内容。活动与互助的偏好会在个人中心明确展示，成员可随时修改或关闭个性化推荐，关闭后仍可正常使用全部功能，只是排序不再按偏好调整。</p>
+</details>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="cta">
+<div>
+<h2>把邻居处的这一小块地方，慢慢变得更好</h2>
+<p>发布第一条生活笔记，报名第一场楼下活动，或者只是帮对门拎一次菜。haijaio社区不追求热闹的规模，只希望每一栋楼里都有几个愿意开口打招呼的人。现在就加入你所在街区的 haijaio社区，让每一次出门都多一分熟悉。</p>
+<div class="hero-actions">
+<a class="btn btn-ghost" href="#topics">浏览社区话题</a>
+<a class="btn btn-primary" href="#top">回到页面顶部</a>
+</div>
+</div>
+<figure class="cta-media">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="haijaio社区志愿者与居民共同布置社区公共空间的合作场景" loading="lazy">
+</figure>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<h3>haijaio社区</h3>
+<p>以真实身份与同城街区为基础，连接邻里互助、兴趣交流与本地生活服务的社区平台。让善意发生在一个可以找到名字的人身上。</p>
+<p>覆盖街区持续扩展中，欢迎本地组织与公益项目同行。</p>
+</div>
+<div>
+<h3>快速导航</h3>
+<ul>
+<li><a href="#about">社区简介</a></li>
+<li><a href="#services">核心服务</a></li>
+<li><a href="#topics">热门话题</a></li>
+<li><a href="#news">社区动态</a></li>
+<li><a href="#notes">生活笔记</a></li>
+<li><a href="#faq">常见问答</a></li>
+</ul>
+</div>
+<div>
+<h3>社区公约速览</h3>
+<ul>
+<li>实名认证后方可发起互助</li>
+<li>商业内容必须标注来源</li>
+<li>尊重隐私，不拍摄未同意的他人</li>
+<li>活动名额报满即候补，不私下转让</li>
+<li>遇纠纷优先使用平台留痕沟通</li>
+</ul>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© 2026 haijaio社区 · 邻里生活分享平台</span>
+<span>更新于 2026年12月3日</span>
+</div>
+</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('primaryNav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var timer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+
+  var filterBar=document.getElementById('filterBar');
+  var topicGrid=document.getElementById('topicGrid');
+  var topicEmpty=document.getElementById('topicEmpty');
+  var topics=Array.prototype.slice.call(topicGrid.querySelectorAll('.topic'));
+  filterBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');
+    if(!btn)return;
+    Array.prototype.forEach.call(filterBar.querySelectorAll('.chip'),function(c){
+      c.classList.remove('active');
+      c.setAttribute('aria-selected','false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    var f=btn.dataset.filter;
+    var visible=0;
+    topics.forEach(function(t){
+      var show=(f==='all'||t.dataset.cat===f);
+      t.hidden=!show;
+      if(show)visible++;
+    });
+    topicEmpty.hidden=visible>0;
+  });
+
+  function bindLike(btn){
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('liked');
+      var pressed=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      var text=btn.textContent.trim();
+      var num=parseInt(text.replace(/[^\d]/g,''),10)||0;
+      num=liked?num+1:num-1;
+      btn.textContent=(liked?'♥ ':'♡ ')+num;
+      if(liked)showToast('已为这条话题点了赞');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-like]'),bindLike);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-save]'),function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      btn.textContent=saved?'已收藏':'收藏';
+      showToast(saved?'已收藏这篇生活笔记':'已取消收藏');
+    });
+  });
+
+  var noteInput=document.getElementById('noteSearch');
+  var noteList=document.getElementById('noteList');
+  var noteEmpty=document.getElementById('noteEmpty');
+  var noteSearchBtn=document.getElementById('noteSearchBtn');
+  var notes=Array.prototype.slice.call(noteList.querySelectorAll('.note'));
+  function filterNotes(){
+    var q=noteInput.value.trim().toLowerCase();
+    var visible=0;
+    notes.forEach(function(n){
+      var hay=(n.dataset.keywords+' '+n.textContent).toLowerCase();
+      var show=(!q||hay.indexOf(q)>-1);
+      n.hidden=!show;
+      if(show)visible++;
+    });
+    noteEmpty.hidden=visible>0;
+    if(q&&visible===0)showToast('没有匹配的笔记，换个关键词试试');
+  }
+  noteInput.addEventListener('input',filterNotes);
+  noteSearchBtn.addEventListener('click',filterNotes);
+  noteInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();filterNotes();}
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>600);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
