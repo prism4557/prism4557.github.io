@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑料探花精选小说_都市悬疑短篇合集_独家连载阅读站</title>
+<meta name="description" content="黑料探花精选小说官方站，收录都市悬疑、市井探案与独家短篇连载，每章附作者点评与更新日历，支持收藏、评论与全文检索。">
+<meta name="keywords" content="黑料探花精选小说,都市悬疑小说,独家短篇连载,悬疑探案阅读,黑料探花">
+<meta name="author" content="黑料探花精选小说">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="黑料探花精选小说_都市悬疑短篇合集_独家连载阅读站">
+<meta property="og:description" content="收录都市悬疑、市井探案与独家短篇连载，每章附作者点评与更新日历，支持收藏、评论与全文检索。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f78;
+  --brand-dark:#134a52;
+  --brand-light:#e3f2f3;
+  --accent:#c0632f;
+  --accent-soft:#f7e6da;
+  --ink:#1b2530;
+  --ink-2:#41505f;
+  --ink-3:#6b7a89;
+  --line:#d7e2e6;
+  --bg:#f4f8f9;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(19,74,82,.10);
+  --shadow-hover:0 14px 36px rgba(19,74,82,.18);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+h3{font-size:clamp(1.1rem,1.7vw,1.3rem)}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:800;font-size:clamp(1.05rem,2vw,1.35rem);
+  color:var(--brand-dark);letter-spacing:.5px;
+  flex:1 1 auto;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(19,74,82,.28);
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+  font-size:1.1rem;line-height:1;padding:.5rem .75rem;border-radius:10px;cursor:pointer;
+}
+.main-nav{display:flex;align-items:center;gap:.25rem;flex:1 1 100%;flex-wrap:wrap}
+.main-nav a{
+  color:var(--ink-2);font-weight:600;font-size:.93rem;padding:.45rem .8rem;border-radius:999px;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark)}
+.search-box{display:flex;gap:.4rem;flex:1 1 240px;max-width:340px}
+.search-box input{
+  flex:1;min-width:0;padding:.5rem .85rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.9rem;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,111,120,.15);outline:none}
+.search-box button{
+  border:none;border-radius:999px;padding:.5rem 1rem;background:var(--brand);color:#fff;
+  font-weight:700;font-size:.88rem;cursor:pointer;transition:background .2s,transform .2s;
+}
+.search-box button:hover{background:var(--brand-dark);transform:translateY(-1px)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 420px at 82% -10%,rgba(192,99,47,.16),transparent 62%),
+    linear-gradient(150deg,#0f3f47 0%,#1f6f78 56%,#2f8d8f 100%);
+  color:#eaf6f7;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.8rem,7vw,5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:70px;
+  background:linear-gradient(to top,rgba(244,248,249,.14),transparent);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(1.7rem,4.4vw,2.9rem);color:#fff;letter-spacing:.5px;margin-bottom:.5em;
+  text-shadow:0 2px 18px rgba(0,0,0,.22);
+}
+.hero .lead{font-size:clamp(.96rem,1.5vw,1.08rem);color:#d3eced;max-width:56ch}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 1.4rem}
+.hero-tags span{
+  font-size:.8rem;padding:.3rem .7rem;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#eaf6f7;
+}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.7rem 1.4rem;
+  font-weight:700;font-size:.94rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .2s,background .2s,box-shadow .2s,color .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(192,99,47,.38)}
+.btn-primary:hover{background:#a9521f;transform:translateY(-2px);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:var(--radius);
+  padding:1.1rem;box-shadow:0 18px 44px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.6);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;margin-bottom:.85rem}
+.hero-card h2{font-size:1.05rem;margin-bottom:.35em}
+.hero-card p{font-size:.9rem;color:var(--ink-2);margin-bottom:.6em}
+.hero-card .meta{font-size:.82rem;color:var(--ink-3)}
+.hero-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero-stats div{font-size:.82rem;color:#bfe3e5}
+.hero-stats strong{display:block;font-size:1.45rem;color:#fff;line-height:1.2}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2rem,5vw,3.6rem) 0}
+.section-head{max-width:70ch;margin-bottom:1.6rem}
+.section-head p{color:var(--ink-2);font-size:.98rem;margin:0}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  color:var(--brand);text-transform:uppercase;margin-bottom:.5rem;
+}
+.alt-bg{background:linear-gradient(180deg,#eef6f7 0%,#f4f8f9 100%);border-block:1px solid var(--line)}
+
+/* ---------- filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1rem;font-size:.86rem;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,111,120,.28)}
+
+/* ---------- book grid ---------- */
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:1.2rem}
+.book-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.book-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#b9d8db}
+.book-card .thumb{position:relative;overflow:hidden;background:#e8f1f2}
+.book-card .thumb img{aspect-ratio:3/2;object-fit:cover;transition:transform .5s ease}
+.book-card:hover .thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(19,74,82,.9);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;letter-spacing:.04em;
+}
+.book-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.book-body h3{font-size:1.04rem;margin-bottom:.4em}
+.book-body p{font-size:.89rem;color:var(--ink-2);margin-bottom:.85em;flex:1}
+.book-meta{font-size:.8rem;color:var(--ink-3);margin-bottom:.8em;display:flex;gap:.6rem;flex-wrap:wrap}
+.card-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.34rem .78rem;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;
+  transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light)}
+.icon-btn.liked{background:#fdeee5;border-color:var(--accent);color:#a9521f}
+.icon-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff}
+.icon-btn:active{transform:scale(.96)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;
+  transition:opacity .28s,transform .28s;z-index:200;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty-tip{color:var(--ink-3);font-size:.94rem;padding:1.4rem 0}
+
+/* ---------- feature / columns ---------- */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.feature .num{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+  background:var(--brand-light);color:var(--brand-dark);margin-bottom:.8rem;font-size:.95rem;
+}
+.feature h3{font-size:1.02rem}
+.feature p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* ---------- split editorial ---------- */
+.editorial{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.editorial img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.editorial ul{padding-left:1.1rem;color:var(--ink-2);font-size:.94rem}
+.editorial li{margin-bottom:.55em}
+.pull-quote{
+  border-left:4px solid var(--accent);background:var(--accent-soft);color:#7a3a12;
+  padding:.9rem 1.1rem;border-radius:0 12px 12px 0;font-size:.94rem;margin:1.1rem 0;
+}
+
+/* ---------- timeline / news ---------- */
+.news-list{display:grid;gap:.9rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;
+  display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.news-item:hover{border-color:#b9d8db;box-shadow:var(--shadow);transform:translateX(4px)}
+.news-date{
+  font-size:.78rem;font-weight:800;color:var(--brand-dark);background:var(--brand-light);
+  border-radius:10px;padding:.4rem .6rem;text-align:center;min-width:74px;line-height:1.3;
+}
+.news-item h3{font-size:.98rem;margin-bottom:.3em}
+.news-item p{font-size:.88rem;color:var(--ink-2);margin:0}
+
+/* ---------- FAQ ---------- */
+.faq-list{display:grid;gap:.75rem;max-width:900px}
+.faq{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.faq button{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq button:hover{background:var(--brand-light)}
+.faq .sign{color:var(--brand);font-size:1.15rem;transition:transform .25s;flex:0 0 auto}
+.faq.open .sign{transform:rotate(45deg)}
+.faq .answer{
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+  padding:0 1.1rem;color:var(--ink-2);font-size:.92rem;
+}
+.faq.open .answer{max-height:340px;padding-bottom:1rem}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.about-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.about-card h3{font-size:.98rem;color:var(--brand-dark)}
+.about-card p{font-size:.88rem;color:var(--ink-2);margin:0}
+.about-photo{margin-bottom:1.4rem;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+
+/* ---------- footer ---------- */
+.site-footer{background:#0e3138;color:#a9cfd3;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.96rem;margin-bottom:.8rem}
+.site-footer a{color:#a9cfd3;font-size:.88rem;display:block;padding:.18rem 0}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.86rem;line-height:1.8}
+.footer-brand{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.5rem;display:block}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.8rem;color:#7fa8ad;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* ---------- back to top ---------- */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 26px rgba(19,74,82,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:150;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{max-width:520px}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
+  .main-nav{
+    display:none;flex-direction:column;align-items:stretch;gap:.15rem;
+    padding:.6rem 0 .4rem;border-top:1px solid var(--line);margin-top:.2rem;
+  }
+  .main-nav.open{display:flex}
+  .main-nav a{padding:.7rem .9rem;border-radius:10px}
+  .search-box{order:5;flex:1 1 100%;max-width:none}
+  .editorial{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+  .news-item{grid-template-columns:1fr}
+  .news-date{display:inline-block;width:auto}
+  .footer-grid{grid-template-columns:1fr}
+  /* 移动端优先的触控目标 */
+  .chip,.icon-btn{min-height:40px}
+}
+@media (max-width:420px){
+  .logo{font-size:1rem}
+  .book-grid{gap:.9rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="黑料探花精选小说 首页">
+      <span class="logo-mark" aria-hidden="true">黑料</span>
+      <span>黑料探花精选小说</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#books">在架书单</a>
+      <a href="#highlights">看点解析</a>
+      <a href="#chapters">更新日历</a>
+      <a href="#faq">读者问答</a>
+      <a href="#about">关于书站</a>
+    </nav>
+    <div class="search-box" role="search">
+      <input type="search" id="searchInput" placeholder="搜索书名、类型或作者…" aria-label="搜索小说">
+      <button type="button" id="searchBtn">检索</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">都市悬疑 · 独家连载</span>
+        <h1 id="heroTitle">黑料探花精选小说，每晚更新一章的市井谜案</h1>
+        <p class="lead">
+          黑料探花精选小说编辑部以“线索可查、人心可读”为准绳，按月盘点上架的新稿与经典重读。这里的都市悬疑不只是反转堆叠，更关注普通人被舆论裹挟时的真实选择。每本书均附编辑点评、章节索引与读者短评，帮助你在碎片时间里挑到值得往下读的那一本。
+        </p>
+        <div class="hero-tags" aria-label="热门标签">
+          <span>市井探案</span>
+          <span>短篇连载</span>
+          <span>职场悬疑</span>
+          <span>老城纪事</span>
+          <span>反转叙事</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#books">浏览在架书单</a>
+          <a class="btn btn-ghost" href="#highlights">先看编辑解析</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statBooks">0</strong>在架作品</div>
+          <div><strong>128</strong>本期读者短评</div>
+          <div><strong>晚 21:30</strong>每日更新</div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="本期主推作品">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="夜色中的老城区屋顶，黑料探花精选小说本期主推作品《雾港旧账》的封面场景" loading="lazy" width="800" height="500">
+        <h2>本期主推｜《雾港旧账》</h2>
+        <p>一份被反复涂改的水电气抄表记录，把三户老邻居拉回十年前的那场雨夜。全文十二章，已完结。</p>
+        <span class="meta">类型：市井探案 · 约 8.6 万字 · 评分 9.1</span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section id="books" aria-labelledby="booksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">在架书单</span>
+        <h2 id="booksTitle">黑料探花精选小说在架作品，按类型快速筛选</h2>
+        <p>下列作品均在站内完成全本或连载中。点击标签可筛选类型，搜索框支持书名、作者与关键词检索；喜欢哪本，可以顺手收藏或点个赞。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="按类型筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="探案" aria-pressed="false">市井探案</button>
+        <button class="chip" data-filter="职场" aria-pressed="false">职场悬疑</button>
+        <button class="chip" data-filter="短篇" aria-pressed="false">短篇合集</button>
+        <button class="chip" data-filter="未完" aria-pressed="false">连载中</button>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+
+        <article class="book-card" data-cat="探案" data-title="雾港旧账 市井探案 陈九洲" data-keywords="老旧城区 抄表记录 邻里 雨夜">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="清晨薄雾笼罩的港口堤岸，对应黑料探花精选小说《雾港旧账》的探案故事背景" loading="lazy" width="800" height="540">
+            <span class="badge">已完结</span>
+          </div>
+          <div class="book-body">
+            <h3>《雾港旧账》</h3>
+            <p>三户老邻居、一本被改写的抄表记录。作者用极克制的笔触写透了“谁都说得清，谁都不肯先说”的街道人心。</p>
+            <div class="book-meta"><span>作者 陈九洲</span><span>约 8.6 万字</span><span>评分 9.1</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="217" aria-label="为《雾港旧账》点赞">♥ 点赞 <span class="num">217</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-cat="职场" data-title="第九层加班 职场悬疑 苏见微" data-keywords="写字楼 加班 内部邮件 职场">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=70" alt="夜间亮灯的高层写字楼玻璃幕墙，对应黑料探花精选小说《第九层加班》的职场悬疑场景" loading="lazy" width="800" height="540">
+            <span class="badge">连载中</span>
+          </div>
+          <div class="book-body">
+            <h3>《第九层加班》</h3>
+            <p>一封抄送错了人的内部邮件，让整层楼的考勤与奖金同时失控。没有凶手，却处处有代价。</p>
+            <div class="book-meta"><span>作者 苏见微</span><span>更新至第 26 章</span><span>评分 8.8</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="184" aria-label="为《第九层加班》点赞">♥ 点赞 <span class="num">184</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-cat="短篇 未完" data-title="午夜菜市场 短篇合辑 周明远" data-keywords="菜市场 短篇 城市 夜市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=70" alt="黄昏时分亮起灯光的城市街巷，对应黑料探花精选小说《午夜菜市场》的短篇合辑封面" loading="lazy" width="800" height="540">
+            <span class="badge">短篇合辑</span>
+          </div>
+          <div class="book-body">
+            <h3>《午夜菜市场》</h3>
+            <p>十二个短篇，十二种深夜还亮着灯的理由。每篇可独立阅读，也共享同一条不肯拆的旧街。</p>
+            <div class="book-meta"><span>作者 周明远</span><span>每篇 4000 字</span><span>评分 8.6</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="139" aria-label="为《午夜菜市场》点赞">♥ 点赞 <span class="num">139</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-cat="探案 未完" data-title="镜面证词 都市探案 顾长风" data-keywords="监控 证词 都市 反转">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=70" alt="玻璃幕墙建筑立面与反光，对应黑料探花精选小说《镜面证词》中的镜像叙事" loading="lazy" width="800" height="540">
+            <span class="badge">更新中</span>
+          </div>
+          <div class="book-body">
+            <h3>《镜面证词》</h3>
+            <p>同一起事件，三段被不同角度拍摄的监控，给出三个互不相容的答案。读者可以自己先推理，再看正文。</p>
+            <div class="book-meta"><span>作者 顾长风</span><span>更新至第 14 章</span><span>评分 8.9</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="162" aria-label="为《镜面证词》点赞">♥ 点赞 <span class="num">162</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-cat="短篇" data-title="雨棚下的交易 短篇 何知白" data-keywords="雨棚 交易 旧友 短篇">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="雨夜街边亮着路灯的屋檐与雨棚，对应黑料探花精选小说短篇《雨棚下的交易》" loading="lazy" width="800" height="540">
+            <span class="badge">已完结</span>
+          </div>
+          <div class="book-body">
+            <h3>《雨棚下的交易》</h3>
+            <p>两个十年没见的人，在便利店屋檐下站了四十分钟。全文只有一个场景，却换了三次立场。</p>
+            <div class="book-meta"><span>作者 何知白</span><span>约 1.2 万字</span><span>评分 8.4</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="98" aria-label="为《雨棚下的交易》点赞">♥ 点赞 <span class="num">98</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card" data-cat="职场 探案" data-title="报废清单 职场探案 林之遥" data-keywords="报废清单 仓库 财务 职场">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=70" alt="空旷仓库与整齐码放的货架，对应黑料探花精选小说《报废清单》的仓库探案场景" loading="lazy" width="800" height="540">
+            <span class="badge">已完结</span>
+          </div>
+          <div class="book-body">
+            <h3>《报废清单》</h3>
+            <p>一张比实际库存多出十四件的报废单，让刚上任的库管员开始怀疑整条供应链。扎实的行业细节是本书最大看点。</p>
+            <div class="book-meta"><span>作者 林之遥</span><span>约 10.3 万字</span><span>评分 9.0</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="203" aria-label="为《报废清单》点赞">♥ 点赞 <span class="num">203</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip" id="emptyTip" hidden>没有匹配的作品，换一个关键词或点“全部”试试。</p>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights" class="alt-bg" aria-labelledby="hlTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">看点解析</span>
+        <h2 id="hlTitle">为什么读黑料探花精选小说：四条不走捷径的编辑标准</h2>
+        <p>编辑部每周都会对在架作品做一次通读复盘，下面四项是我们判断“值不值得继续追”的公开依据，也是读者反馈最集中的地方。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="num">01</div>
+          <h3>线索先于反转</h3>
+          <p>黑料探花精选小说要求作者把关键线索放在读者可回溯的位置：一段对话、一张收据、一次没关好的门。反转不是凭空落下的锤子，而是读者回头看时“原来早就在这里”的确认。</p>
+        </div>
+        <div class="feature">
+          <div class="num">02</div>
+          <h3>人味重于猎奇</h3>
+          <p>我们不鼓励用标签化的“黑料”代替人物。书中的当事人大多有可解释的动机与代价，读者读完后能说出“如果是我，也许也会那么做”，这样的作品才会进入首页推荐位。</p>
+        </div>
+        <div class="feature">
+          <div class="num">03</div>
+          <h3>章节独立可读</h3>
+          <p>多数作品按单章 3000 至 5000 字推进，每章结尾留一个自然的停顿点。通勤路上读一章不吃力，周末连读三章又足够完整，适合节奏碎片化的阅读习惯。</p>
+        </div>
+        <div class="feature">
+          <div class="num">04</div>
+          <h3>点评与正文分开</h3>
+          <p>编辑点评只讨论结构与写法，不替读者下结论。评论区只保留与情节、人物、逻辑相关的讨论，减少无意义争吵，让黑料探花精选小说的阅读氛围更靠近一本正经的读书会。</p>
+        </div>
+      </div>
+
+      <div class="editorial" style="margin-top:2rem">
+        <img src="https://images.unsplash.com/photo-1524578271613-d550eacf6090?auto=format&fit=crop&w=900&q=70" alt="读者在台灯下翻看手写笔记与小说书页，对应黑料探花精选小说的编辑通读复盘场景" loading="lazy" width="900" height="675">
+        <div>
+          <h3>一本书的筛选流程</h3>
+          <p>投稿进入书站后，最先被检查的不是文采，而是逻辑能不能自洽。编辑通常会先读后三分之一，再看前三分之一的线索埋设是否能对上，最后才回到开头检查人物动机是否立得住。</p>
+          <blockquote class="pull-quote">“读者可以容忍慢，但很难容忍被糊弄。黑料探花精选小说的编辑标准只有一句话：把推导过程交还给读者。”</blockquote>
+          <ul>
+            <li>初审：通读全稿，标记时间线冲突与人物动机断层。</li>
+            <li>复审：核对关键线索是否在正文中出现至少两次。</li>
+            <li>定稿：统一章节节奏，补充章末引导与作者短注。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER / NEWS -->
+  <section id="chapters" aria-labelledby="chTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">更新日历</span>
+        <h2 id="chTitle">近期更新与书站动态</h2>
+        <p>每晚 21:30 之后，新章节陆续上线。以下是本周已确认的更新安排与站内公告，实际时间以正文页标注为准。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date">12月03日<br>21:30</div>
+          <div>
+            <h3>《镜面证词》第 15 章上线</h3>
+            <p>三段监控时间轴终于对齐，但第四段素材的出现，把所有人此前的推断推翻了。作者在章末短注里说明了这一章的重写过程。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">12月02日<br>22:00</div>
+          <div>
+            <h3>《午夜菜市场》新增短篇《收摊之后》</h3>
+            <p>本篇以最后一位摊主的收摊过程为线索，讲述一条旧街最后三天的灯光安排，可与《雨棚下的交易》对照阅读。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11月30日<br>19:00</div>
+          <div>
+            <h3>书单改版：新增类型标签与分类检索</h3>
+            <p>在架书单页支持市井探案、职场悬疑、短篇合集三类筛选，同时保留“连载中”入口，方便追踪还在更新的作品。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date">11月28日<br>20:30</div>
+          <div>
+            <h3>《报废清单》完结，全文共 34 章</h3>
+            <p>作者林之遥补充了一篇约 2000 字的创作手记，说明文中多处仓库作业细节的现实来源，供感兴趣的读者延伸阅读。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">读者问答</span>
+        <h2 id="faqTitle">关于黑料探花精选小说的常见问题</h2>
+        <p>阅读、收藏与投稿相关的问题集中在这里，点击标题即可展开答案。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq">
+          <button type="button" aria-expanded="false">阅读需要注册账号吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="answer"><p>浏览与阅读不需要注册。收藏状态保存在浏览器本地，换设备后不会自动同步；如需跨设备保留阅读进度，建议在个人区域再确认一次收藏列表。</p></div>
+        </div>
+        <div class="faq">
+          <button type="button" aria-expanded="false">作品的更新节奏是怎样的？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="answer"><p>连载作品通常在每晚 21:30 之后更新一章，短篇合集按周上线，每篇可独立阅读。大型节假日可能出现顺延，更新日历页会提前标注。</p></div>
+        </div>
+        <div class="faq">
+          <button type="button" aria-expanded="false">书单页的点赞和收藏有什么区别？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="answer"><p>点赞是对单本作品的即时评价，数字会随点击增加，用于排序推荐；收藏是把作品放进自己的阅读清单，状态以高亮按钮显示，便于下次直接找到。</p></div>
+        </div>
+        <div class="faq">
+          <button type="button" aria-expanded="false">如何向黑料探花精选小说投稿？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="answer"><p>投稿需提供不少于 8000 字的完整稿件、作者简介与一句话梗概。建议在稿件中标注关键线索出现的位置，便于编辑在复核阶段核对逻辑闭环。</p></div>
+        </div>
+        <div class="faq">
+          <button type="button" aria-expanded="false">搜索不到想看的内容怎么办？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="answer"><p>搜索框支持书名、作者与类型关键词。若没有结果，可先点击筛选条中的“全部”清除类型限制；仍找不到时，说明该作品尚未上架，可在评论区留言提出需求。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">关于书站</span>
+        <h2 id="aboutTitle">一本一本挑出来的黑料探花精选小说</h2>
+        <p>书站由几位长期做城市题材内容的人共同维护，坚持小规模、慢更新、可回溯。这里不追求一次性推送大量新稿，而是希望每一本上架作品都能找到自己的读者。</p>
+      </div>
+      <div class="about-photo">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=70" alt="书架与阅览空间，黑料探花精选小说编辑部的选稿与通读工作区" loading="lazy" width="1200" height="620">
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>选稿方向</h3>
+          <p>以都市悬疑、市井探案与职场写实为主，偏好短篇与中长篇。鼓励作者把线索写进日常物件，而不是依赖意外。</p>
+        </div>
+        <div class="about-card">
+          <h3>编辑团队</h3>
+          <p>现有三轮通读机制：逻辑复核、节奏调整、章末引导。每一本书都会有明确的责编排期与更新的时间标注。</p>
+        </div>
+        <div class="about-card">
+          <h3>读者社群</h3>
+          <p>评论区围绕人物动机与推理过程展开讨论，编辑会定期整理有价值的长评，附在作品详情页的参考资料中。</p>
+        </div>
+        <div class="about-card">
+          <h3>版权说明</h3>
+          <p>站内作品均获得作者授权，未经书面许可不得转载用于商业用途。引用书中段落需注明书名与作者。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand">黑料探花精选小说</span>
+        <p>都市悬疑与市井探案的精选阅读站。每晚 21:30 更新，按月盘点上架作品，坚持线索可回溯、人物有动机、点评不越位。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <a href="#books">在架书单</a>
+        <a href="#highlights">看点解析</a>
+        <a href="#chapters">更新日历</a>
+        <a href="#faq">读者问答</a>
+      </div>
+      <div>
+        <h4>热门类型</h4>
+        <a href="#books">市井探案作品</a>
+        <a href="#books">职场悬疑连载</a>
+        <a href="#books">短篇合辑</a>
+        <a href="#books">连载中追踪</a>
+      </div>
+      <div>
+        <h4>联系与投稿</h4>
+        <p>投稿邮箱：submit@he-liao-tan-hua.cn<br>编辑值班：每日 10:00—20:00<br>版权与转载请先来函说明用途。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 黑料探花精选小说 · 保留所有权利</span>
+      <span>页面更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"黑料探花精选小说",
+      "url":"https://www.he-liao-tan-hua.cn/",
+      "description":"黑料探花精选小说官方站，收录都市悬疑、市井探案与独家短篇连载，每章附作者点评与更新日历，支持收藏、评论与全文检索。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.he-liao-tan-hua.cn/?s={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"黑料探花精选小说编辑部",
+      "url":"https://www.he-liao-tan-hua.cn/",
+      "email":"submit@he-liao-tan-hua.cn",
+      "foundingDate":"2021-05-18",
+      "description":"专注都市悬疑与市井探案题材的精选阅读站，坚持线索可回溯、人物有动机的选稿标准。"
+    },
+    {
+      "@type":"ItemList",
+      "name":"黑料探花精选小说在架书单",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"雾港旧账","author":{"@type":"Person","name":"陈九洲"}},
+        {"@type":"ListItem","position":2,"name":"第九层加班","author":{"@type":"Person","name":"苏见微"}},
+        {"@type":"ListItem","position":3,"name":"午夜菜市场","author":{"@type":"Person","name":"周明远"}},
+        {"@type":"ListItem","position":4,"name":"镜面证词","author":{"@type":"Person","name":"顾长风"}},
+        {"@type":"ListItem","position":5,"name":"雨棚下的交易","author":{"@type":"Person","name":"何知白"}},
+        {"@type":"ListItem","position":6,"name":"报废清单","author":{"@type":"Person","name":"林之遥"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(s,ctx){return (ctx||document).querySelector(s);};
+  var $$ = function(s,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(s));};
+
+  /* ---------- toast ---------- */
+  var toastEl = $("#toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2000);
+  }
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = $("#navToggle");
+  var mainNav = $("#mainNav");
+  navToggle.addEventListener("click", function(){
+    var open = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "✕" : "☰";
+  });
+  $$("a", mainNav).forEach(function(a){
+    a.addEventListener("click", function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded","false");
+        navToggle.textContent = "☰";
+      }
+    });
+  });
+
+  /* ---------- 筛选 + 搜索 ---------- */
+  var cards = $$(".book-card");
+  var chips = $$(".chip");
+  var searchInput = $("#searchInput");
+  var emptyTip = $("#emptyTip");
+  var activeFilter = "all";
+
+  function applyFilter(){
+    var q = (searchInput.value || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cats = (card.dataset.cat || "").split(/\s+/);
+      var catOk = activeFilter === "all" || cats.indexOf(activeFilter) !== -1;
+      var hay = ((card.dataset.title || "") + " " + (card.dataset.keywords || "") + " " + card.textContent).toLowerCase();
+      var qOk = !q || hay.indexOf(q) !== -1;
+      var ok = catOk && qOk;
+      card.style.display = ok ? "" : "none";
+      if(ok) shown++;
+    });
+    emptyTip.hidden = shown !== 0;
+    if(q && shown === 0){
+      toast("未找到「" + searchInput.value.trim() + "」，试试其他关键词");
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){
+        c.classList.remove("active");
+        c.setAttribute("aria-pressed","false");
+      });
+      chip.classList.add("active");
+      chip.setAttribute("aria-pressed","true");
+      activeFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener("input", function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 180);
+  });
+  $("#searchBtn").addEventListener("click", function(){
+    applyFilter();
+    var q = (searchInput.value || "").trim();
+    if(q){
+      var visible = cards.filter(function(c){return c.style.display !== "none";});
+      if(visible.length){
+        toast("找到 " + visible.length + " 本与「" + q + "」相关的作品");
+      }
+    } else {
+      toast("已显示全部在架作品");
+    }
+  });
+  searchInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); $("#searchBtn").click(); }
+  });
+
+  /* ---------- 点赞 ---------- */
+  $$(".like").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var span = $(".num", btn);
+      var n = parseInt(span.textContent, 10) || 0;
+      if(btn.classList.contains("liked")){
+        btn.classList.remove("liked");
+        span.textContent = n - 1;
+        btn.setAttribute("aria-pressed","false");
+      } else {
+        btn.classList.add("liked");
+        span.textContent = n + 1;
+        btn.setAttribute("aria-pressed","true");
+        toast("已点赞，感谢你的推荐");
+      }
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  $$(".save").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var saved = btn.classList.toggle("saved");
+      btn.setAttribute("aria-pressed", saved ? "true" : "false");
+      btn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+      var title = $("h3", btn.closest(".book-card")).textContent.replace(/[《》]/g,"");
+      toast(saved ? "已收藏《" + title + "》" : "已取消收藏《" + title + "》");
+    });
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  $$("#faqList .faq").forEach(function(item){
+    var btn = $("button", item);
+    btn.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      $(".sign", item).textContent = open ? "×" : "+";
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = $("#toTop");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 480){ toTop.classList.add("show"); }
+    else { toTop.classList.remove("show"); }
+  }, {passive:true});
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- 数字滚动（在架作品数） ---------- */
+  var statEl = $("#statBooks");
+  var target = cards.length;
+  var cur = 0;
+  var raf = null;
+  function tick(){
+    cur += Math.max(1, Math.ceil((target - cur) / 8));
+    if(cur >= target){ cur = target; statEl.textContent = cur; return; }
+    statEl.textContent = cur;
+    raf = requestAnimationFrame(tick);
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting && cur === 0){ tick(); io.disconnect(); }
+      });
+    }, {threshold:.3});
+    io.observe(statEl);
+  } else {
+    statEl.textContent = target;
+  }
+
+  /* ---------- 移动端初始状态 ---------- */
+  if(window.innerWidth > 768){
+    mainNav.classList.remove("open");
+  }
+})();
+</script>
+</body>
+</html>
