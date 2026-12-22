@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泡芙短视频轻量版_轻量短视频剪辑与创作_极速省流量短视频工具</title>
+<meta name="description" content="泡芙短视频轻量版是一款极速省流量短视频创作工具，支持一键剪辑、沉浸播放、离线缓存与智能分镜，让轻量短视频创作更顺手。">
+<meta name="keywords" content="泡芙短视频轻量版,轻量短视频,短视频剪辑,省流量短视频,短视频创作工具">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4A2E6F">
+<meta property="og:title" content="泡芙短视频轻量版_轻量短视频剪辑与创作_极速省流量短视频工具">
+<meta property="og:description" content="泡芙短视频轻量版，轻量短视频创作与剪辑工具。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234A2E6F'/%3E%3Ccircle cx='32' cy='30' r='12' fill='%23F2B84B'/%3E%3Crect x='20' y='46' width='24' height='5' rx='2.5' fill='%23FFF'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#241B33;
+    --ink-2:#3A2D50;
+    --muted:#6B6080;
+    --brand:#4A2E6F;
+    --brand-2:#6D45A8;
+    --brand-soft:#EDE6F8;
+    --accent:#F2B84B;
+    --accent-2:#E8943A;
+    --mint:#2FB5A0;
+    --surface:#FFFFFF;
+    --bg:#F7F5FB;
+    --line:#E4DEF0;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(74,46,111,.10);
+    --shadow-sm:0 4px 14px rgba(74,46,111,.08);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    font-size:clamp(15px,1.05vw,16.5px);
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-2);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;letter-spacing:.2px;}
+  p{margin:0 0 1em;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font:inherit;cursor:pointer;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+  ::selection{background:var(--accent);color:var(--ink);}
+  .wrap{width:min(100% - 2.4rem, var(--maxw));margin-inline:auto;}
+
+  /* 顶栏 */
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7rem 1rem;z-index:200;border-radius:0 0 10px 0;}
+  .skip:focus{left:0;}
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:1rem;min-height:64px;}
+  .logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.05rem;color:var(--brand);}
+  .logo:hover{text-decoration:none;}
+  .logo .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--brand-2),var(--brand));display:grid;place-items:center;color:var(--accent);font-size:1rem;font-weight:900;flex:0 0 auto;}
+  .logo .mark::after{content:"▶";font-size:.8rem;}
+  nav.main{margin-left:auto;}
+  nav.main ul{display:flex;gap:.35rem;align-items:center;}
+  nav.main a{
+    color:var(--ink-2);padding:.45rem .7rem;border-radius:10px;font-size:.94rem;
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus{background:var(--brand-soft);color:var(--brand);text-decoration:none;}
+  .nav-cta{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#2A1B0E !important;font-weight:700;padding:.5rem 1rem !important;border-radius:999px;
+    box-shadow:0 6px 16px rgba(232,148,58,.32);
+  }
+  .nav-cta:hover,.nav-cta:focus{filter:brightness(1.05);background:linear-gradient(135deg,var(--accent),var(--accent-2));}
+  .burger{
+    display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+    width:44px;height:44px;border-radius:12px;color:var(--brand);font-size:1.2rem;line-height:1;
+  }
+  @media (max-width:900px){
+    .burger{display:block;}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);display:none;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;align-items:stretch;gap:0;padding:.6rem 1.2rem 1.1rem;}
+    nav.main a{display:block;padding:.8rem .6rem;border-bottom:1px solid var(--line);border-radius:0;}
+    nav.main li:last-child a{border-bottom:none;}
+    .nav-cta{text-align:center;margin-top:.6rem;border-radius:999px;}
+  }
+
+  /* 首屏 */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(242,184,75,.28), transparent 46%),
+      radial-gradient(circle at 12% 82%, rgba(47,181,160,.22), transparent 44%),
+      linear-gradient(160deg,#2E1B48 0%,#43295F 48%,#5A3782 100%);
+    color:#FFF8E9;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);
+    background-size:22px 22px;opacity:.5;pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.4rem);
+    align-items:center;padding:clamp(2.6rem,7vw,5.4rem) 0 clamp(2.8rem,7vw,5rem);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    color:#FFEBC4;padding:.32rem .85rem;border-radius:999px;font-size:.85rem;margin-bottom:1rem;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(242,184,75,.22);}
+  .hero h1{
+    font-size:clamp(1.9rem,4.4vw,3.1rem);color:#fff;margin-bottom:.7rem;
+  }
+  .hero h1 .hl{color:var(--accent);}
+  .hero .lead{font-size:clamp(1rem,1.4vw,1.12rem);color:#EADFF7;max-width:34em;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    border:none;border-radius:999px;padding:.78rem 1.5rem;font-weight:700;
+    transition:transform .18s,box-shadow .18s,filter .18s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2A1B0E;box-shadow:0 12px 26px rgba(232,148,58,.34);}
+  .btn-primary:hover{transform:translateY(-2px);text-decoration:none;filter:brightness(1.05);}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);}
+  .btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;transform:translateY(-2px);}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.18);}
+  .hero-stats b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2;}
+  .hero-stats span{font-size:.86rem;color:#D6C8EA;}
+
+  .phone{
+    position:relative;justify-self:center;width:min(300px,80%);
+    border-radius:32px;padding:12px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.3);box-shadow:0 26px 60px rgba(0,0,0,.35);
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .phone .screen{
+    border-radius:24px;overflow:hidden;background:#1A1128;position:relative;aspect-ratio:9/17;
+  }
+  .phone .screen img{width:100%;height:100%;object-fit:cover;opacity:.92;}
+  .phone .ui{
+    position:absolute;inset:0;padding:.8rem;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .ui-top{display:flex;justify-content:space-between;align-items:center;font-size:.66rem;color:#fff;}
+  .ui-chip{background:rgba(0,0,0,.42);padding:.2rem .5rem;border-radius:999px;backdrop-filter:blur(4px);}
+  .ui-bottom{display:flex;align-items:center;gap:.5rem;color:#fff;font-size:.7rem;}
+  .ui-bottom .bar{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;}
+  .ui-bottom .bar i{display:block;height:100%;width:64%;background:var(--accent);border-radius:99px;}
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;padding-top:2rem;}
+    .phone{order:-1;width:min(240px,72%);}
+  }
+
+  /* 通用区块 */
+  section{padding:clamp(2.6rem,6vw,4.6rem) 0;}
+  .sec-head{max-width:56rem;margin-bottom:2rem;}
+  .sec-head .kicker{
+    display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+    color:var(--brand-2);background:var(--brand-soft);padding:.24rem .7rem;border-radius:8px;margin-bottom:.7rem;
+  }
+  .sec-head h2{font-size:clamp(1.45rem,2.8vw,2.1rem);}
+  .sec-head p{color:var(--muted);margin:0;}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;box-shadow:var(--shadow-sm);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#D6C8EC;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+  @media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr;}}
+
+  .icon-box{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--brand-soft),#F7EEFF);color:var(--brand-2);
+    font-size:1.3rem;margin-bottom:.9rem;
+  }
+  .card h3{font-size:1.08rem;}
+  .card p{color:var(--muted);margin:0;font-size:.95rem;}
+
+  /* 功能板块 */
+  .features{background:#fff;border-block:1px solid var(--line);}
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;}
+  .feat{
+    background:var(--bg);border-radius:var(--radius);padding:1.3rem;border:1px solid var(--line);
+    transition:background .22s,transform .22s;
+  }
+  .feat:hover{background:#fff;transform:translateY(-4px);box-shadow:var(--shadow-sm);}
+  .feat .num{font-size:.78rem;font-weight:800;color:var(--accent-2);letter-spacing:.1em;}
+  .feat h3{margin:.35rem 0 .5rem;font-size:1.05rem;}
+  .feat p{color:var(--muted);font-size:.94rem;margin:0;}
+
+  /* 场景 */
+  .scenes{background:linear-gradient(180deg,#fff,var(--bg));}
+  .scene-list{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+  @media (max-width:1024px){.scene-list{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.scene-list{grid-template-columns:1fr;}}
+  .scene{
+    position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    background:#fff;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s;
+  }
+  .scene:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .scene .thumb{aspect-ratio:4/3;overflow:hidden;background:#EDE6F8;}
+  .scene .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .scene:hover .thumb img{transform:scale(1.07);}
+  .scene .body{padding:1rem 1.1rem 1.2rem;}
+  .scene h3{font-size:1.02rem;margin-bottom:.35rem;}
+  .scene p{color:var(--muted);font-size:.9rem;margin:0;}
+
+  /* 数据条 */
+  .metrics{background:var(--brand);color:#fff;}
+  .metrics .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center;}
+  @media (max-width:760px){.metrics .wrap{grid-template-columns:repeat(2,1fr);}}
+  .metrics b{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--accent);line-height:1.2;}
+  .metrics span{font-size:.9rem;color:#D9CBEF;}
+
+  /* 搜索+筛选 */
+  .explore{background:var(--bg);}
+  .tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem;}
+  .search{
+    display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.5rem .9rem;flex:1 1 260px;box-shadow:var(--shadow-sm);
+  }
+  .search input{
+    border:none;outline:none;background:transparent;flex:1;font-size:.95rem;color:var(--ink);min-width:0;
+  }
+  .search .ico{color:var(--brand-2);}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:.42rem .9rem;font-size:.88rem;
+    transition:all .18s;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .result-note{font-size:.88rem;color:var(--muted);margin-bottom:1rem;}
+
+  /* 资讯列表 */
+  .post-list{display:grid;gap:1.1rem;}
+  .post{
+    display:grid;grid-template-columns:180px 1fr;gap:1.2rem;align-items:start;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.1rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;
+  }
+  .post:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+  @media (max-width:640px){.post{grid-template-columns:1fr;}}
+  .post .pic{border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#EDE6F8;}
+  .post .pic img{width:100%;height:100%;object-fit:cover;}
+  .post .tag{display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand-2);background:var(--brand-soft);padding:.16rem .6rem;border-radius:7px;margin-bottom:.5rem;}
+  .post h3{font-size:1.1rem;margin-bottom:.4rem;}
+  .post p{color:var(--muted);font-size:.93rem;margin-bottom:.8rem;}
+  .post .meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.83rem;color:var(--muted);}
+  .act{
+    display:inline-flex;align-items:center;gap:.35rem;background:var(--bg);
+    border:1px solid var(--line);border-radius:999px;padding:.3rem .78rem;font-size:.84rem;color:var(--ink-2);
+    transition:all .18s;
+  }
+  .act:hover{border-color:var(--brand-2);color:var(--brand);}
+  .act.liked{background:#FFF2D6;border-color:var(--accent);color:#8A5A06;font-weight:700;}
+  .act.saved{background:#E4F7F2;border-color:var(--mint);color:#12705F;font-weight:700;}
+  .empty{
+    background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+    padding:2rem;text-align:center;color:var(--muted);
+  }
+  .empty strong{color:var(--ink);}
+
+  /* 妙招/问答 */
+  .faq{background:#fff;border-top:1px solid var(--line);}
+  .faq-list{display:grid;gap:.7rem;max-width:62rem;}
+  .faq-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:none;padding:1rem 1.1rem;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    font-weight:700;color:var(--ink);font-size:1rem;
+  }
+  .faq-q .arrow{color:var(--brand-2);transition:transform .25s;flex:0 0 auto;}
+  .faq-item.open .faq-q .arrow{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 1.1rem 1.05rem;margin:0;color:var(--muted);font-size:.94rem;}
+
+  /* 下载 / 订阅 */
+  .cta{
+    background:linear-gradient(150deg,#33205A,#5A3782 60%,#7A4FA8);
+    color:#fff;border-radius:26px;padding:clamp(1.8rem,5vw,3.2rem);text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .cta h2{color:#fff;}
+  .cta p{color:#DDCFF2;max-width:44em;margin-inline:auto;}
+  .cta .form{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem;}
+  .cta input{
+    border:none;border-radius:999px;padding:.8rem 1.2rem;min-width:min(280px,80vw);
+    font-size:.95rem;color:var(--ink);outline:none;
+  }
+  .cta .msg{min-height:1.4rem;font-size:.86rem;color:#FFE6B0;margin-top:.9rem;}
+
+  /* 页脚 */
+  footer.site{background:#231638;color:#C8BADA;padding:2.6rem 0 1.6rem;margin-top:0;}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;}
+  @media (max-width:760px){.foot-grid{grid-template-columns:1fr;gap:1.4rem;}}
+  footer.site h4{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+  footer.site a{color:#C8BADA;font-size:.9rem;}
+  footer.site a:hover{color:var(--accent);}
+  footer.site li{margin-bottom:.45rem;}
+  .foot-bottom{
+    margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#9E8FB8;
+  }
+
+  /* 回到顶部 & Toast */
+  #toTop{
+    position:fixed;right:1.1rem;bottom:1.1rem;z-index:120;
+    width:46px;height:46px;border-radius:14px;border:none;
+    background:var(--brand);color:#fff;font-size:1.1rem;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(10px);
+    transition:opacity .25s,transform .25s;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+  #toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+    font-size:.9rem;z-index:150;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.3);
+    max-width:90vw;text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="泡芙短视频轻量版 首页">
+      <span class="mark" aria-hidden="true"></span>
+      <span>泡芙短视频轻量版</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#explore">内容精选</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#download" class="nav-cta">立即体验</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>轻量短视频创作 · 版本 3.6.2</span>
+        <h1>泡芙短视频轻量版，把<span class="hl">轻量短视频</span>创作装进口袋</h1>
+        <p class="lead">安装包不足 18MB，低端机也能流畅跑满帧。泡芙短视频轻量版把剪辑、字幕、配乐、封面与发布压缩进一条顺手的动线里，让每一次随手拍下的素材，都能在几分钟内变成一条完整的轻量短视频。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">获取轻量版安装包</a>
+          <a class="btn btn-ghost" href="#explore">先看看精选内容</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>18MB</b><span>安装包体积</span></div>
+          <div><b>4.2M+</b><span>累计活跃创作者</span></div>
+          <div><b>96%</b><span>首次剪辑完成率</span></div>
+        </div>
+      </div>
+      <div class="phone" role="img" aria-label="泡芙短视频轻量版在手机上播放竖屏短视频的界面示意">
+        <div class="screen">
+          <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=600&q=70" alt="泡芙短视频轻量版竖屏播放界面中正在播放的街头生活短视频画面" loading="lazy" width="600" height="1133">
+          <div class="ui">
+            <div class="ui-top">
+              <span class="ui-chip">1080P · 省流模式</span>
+              <span class="ui-chip">00:12</span>
+            </div>
+            <div class="ui-bottom">
+              <span>▶</span>
+              <span class="bar"><i></i></span>
+              <span>0:12 / 0:20</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">WHY LIGHT</span>
+        <h2>为什么轻量短视频，要靠“轻”来赢</h2>
+        <p>泡芙短视频轻量版不是把功能做少，而是把不必要的体积与等待拿掉。打开即用、随拍随剪、断网也能续上，才是日常创作的真实需求。</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat">
+          <div class="num">01</div>
+          <h3>极速启动，冷启动 1.4 秒</h3>
+          <p>轻量短视频工具的体验差，往往差在第一下。泡芙短视频轻量版精简了启动链路，冷启动平均 1.4 秒进入拍摄界面，素材库秒开，不再对着加载圈等待。</p>
+        </article>
+        <article class="feat">
+          <div class="num">02</div>
+          <h3>智能分镜，自动拆条</h3>
+          <p>导入一段三分钟的长素材，系统会按画面变化与语音停顿自动拆成可用片段，并给出节奏建议。你只需要挑、拖、删，轻量短视频的骨架就立起来了。</p>
+        </article>
+        <article class="feat">
+          <div class="num">03</div>
+          <h3>省流编码，画质不打折</h3>
+          <p>自研的轻量编码策略会在预览阶段降低码率、导出时还原细节。同样一条 30 秒短视频，上传流量较常规导出降低约 42%，弱网环境下的发布成功率明显提升。</p>
+        </article>
+        <article class="feat">
+          <div class="num">04</div>
+          <h3>自动字幕，安静也能看懂</h3>
+          <p>语音识别支持普通话、粤语与川渝方言，自动断句并匹配时间轴。字幕样式可一键套用，字号、描边、位置统一管理，轻量短视频的字幕从此不用逐句校对。</p>
+        </article>
+        <article class="feat">
+          <div class="num">05</div>
+          <h3>离线缓存，地铁里继续剪</h3>
+          <p>云端草稿与本地缓存双向同步，进入无网络环境仍能继续剪辑与预览。重新联网后自动合并，避免通勤途中因为信号波动而丢失进度。</p>
+        </article>
+        <article class="feat">
+          <div class="num">06</div>
+          <h3>低配友好，不抢内存</h3>
+          <p>后台常驻内存控制在 90MB 以内，运行时主动释放预览缓存。三年前的中端机型也能稳定完成多轨道剪辑，这是我们理解“轻量短视频”的方式。</p>
+        </article>
+        <article class="feat">
+          <div class="num">07</div>
+          <h3>模板复刻，一键成片</h3>
+          <p>看到喜欢的节奏就点“复刻模板”，系统自动对齐镜头时长、转场与配乐点。模板只保留结构，画面全部来自你自己的素材，轻量短视频也能有统一的表达风格。</p>
+        </article>
+        <article class="feat">
+          <div class="num">08</div>
+          <h3>创作数据，看得懂反馈</h3>
+          <p>完播曲线、跳出节点与点赞来源会以可视化图表呈现，指出到底是哪几秒留住了人。数据面板同样轻量，不用在十几个标签页之间来回切换。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 -->
+  <section class="scenes" id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">SCENARIOS</span>
+        <h2>四类日常场景，撑起轻量短视频的多数创作</h2>
+        <p>从街边小店到通勤路上，轻量短视频真正的高频使用场景，往往并不需要复杂工程级的工具，而需要顺手、稳定、随时能发。</p>
+      </div>
+      <div class="scene-list">
+        <article class="scene">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=70" alt="小店主使用泡芙短视频轻量版拍摄并剪辑美食短视频的场景" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <h3>小店探店与上新</h3>
+            <p>上新当天拍一盘菜、一段出餐过程，套用模板加字幕，十分钟内完成发布。轻量短视频的时效性，正好对上小店的经营节奏。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517245386807-bb43389ea3d0?auto=format&fit=crop&w=700&q=70" alt="通勤途中使用手机离线剪辑轻量短视频的创作者" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <h3>通勤路上的碎片剪辑</h3>
+            <p>地铁里没有信号也能继续排镜头、改字幕。离线缓存与云端草稿合并，让轻量短视频的创作时间从“回家再说”变成“现在就行”。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=70" alt="毕业与聚会场合中用泡芙短视频轻量版整理纪念短视频" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <h3>聚会与纪念记录</h3>
+            <p>多人素材混在一起时，按人物与时段自动分组，快速挑出高光镜头。轻量短视频不必精雕细琢，但要留住当时的情绪。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=70" alt="教师与讲师用轻量短视频工具制作用于知识分享的短片段" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <h3>知识与经验分享</h3>
+            <p>自动字幕与要点卡片配合，把一段讲解剪成 60 秒的清晰版本。工具越轻，注意力越能回到内容本身。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section class="metrics" aria-label="平台数据概览">
+    <div class="wrap">
+      <div><b>18MB</b><span>轻量版安装包体积</span></div>
+      <div><b>42%</b><span>上传流量平均节省</span></div>
+      <div><b>1.4s</b><span>冷启动平均耗时</span></div>
+      <div><b>370万</b><span>月活跃轻量创作条目</span></div>
+    </div>
+  </section>
+
+  <!-- 内容精选 -->
+  <section class="explore" id="explore">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">CURATED</span>
+        <h2>内容精选与创作观察</h2>
+        <p>围绕轻量短视频的选题、节奏与工具技巧，我们整理了一批可直接参考的创作笔记。可用搜索框或标签快速筛选。</p>
+      </div>
+
+      <div class="tools">
+        <label class="search" for="searchInput">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="搜索：字幕、模板、省流量、分镜…" autocomplete="off" aria-label="搜索创作笔记">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="按标签筛选">
+          <button class="chip active" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" data-tag="剪辑技巧" aria-pressed="false">剪辑技巧</button>
+          <button class="chip" data-tag="省流量" aria-pressed="false">省流量</button>
+          <button class="chip" data-tag="字幕" aria-pressed="false">字幕</button>
+          <button class="chip" data-tag="选题" aria-pressed="false">选题</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite">共 6 篇笔记</p>
+
+      <div class="post-list" id="postList">
+        <article class="post" data-tag="剪辑技巧" data-text="分镜 节奏 轻量短视频 拆条 爆点">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=70" alt="剪辑时间轴上排列有序的短视频片段与节奏标记" loading="lazy" width="600" height="375"></div>
+          <div>
+            <span class="tag">剪辑技巧</span>
+            <h3>三步拆出高完成率的前 5 秒</h3>
+            <p>轻量短视频的胜负常在前 5 秒。先删掉铺垫，再把最有信息量的一帧放到开头，最后用一句 8 字以内的字幕给结论。实测中，按这个顺序调整的 40 条内容，平均完播率提升了约 27%。</p>
+            <div class="meta">
+              <button class="act like" type="button" aria-label="点赞这篇笔记">👍 点赞 <span class="n">128</span></button>
+              <button class="act save" type="button" aria-label="收藏这篇笔记">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="泡芙短视频轻量版 · 三步拆出高完成率的前 5 秒">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tag="省流量" data-text="省流量 编码 弱网 上传 码率 轻量短视频">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1520923642038-b4259acecbd7?auto=format&fit=crop&w=600&q=70" alt="弱网络环境下手机上传短视频的省流量编码示意" loading="lazy" width="600" height="375"></div>
+          <div>
+            <span class="tag">省流量</span>
+            <h3>弱网环境下的省流量发布策略</h3>
+            <p>在地铁与外拍的弱网场景中，建议开启轻量版的“智能码率”：预览用低码率流畅播放，导出时按目标平台口径还原细节。配合分段上传，单条短视频的重传成本被压到极小，发布成功率稳定在 95% 以上。</p>
+            <div class="meta">
+              <button class="act like" type="button" aria-label="点赞这篇笔记">👍 点赞 <span class="n">94</span></button>
+              <button class="act save" type="button" aria-label="收藏这篇笔记">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="泡芙短视频轻量版 · 弱网环境下的省流量发布策略">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tag="字幕" data-text="字幕 自动识别 断句 描边 可读性 轻量短视频">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=70" alt="竖屏短视频自动生成字幕的编辑画面" loading="lazy" width="600" height="375"></div>
+          <div>
+            <span class="tag">字幕</span>
+            <h3>自动字幕的断句修正清单</h3>
+            <p>机器断句最容易出错的是口头停顿时长与专有名词。建议导出前逐条检查三处：数字单位、人名地名、连词开头。把长句拆到 14 字以内，再统一开启描边与底部安全区，字幕可读性会明显好过默认结果。</p>
+            <div class="meta">
+              <button class="act like" type="button" aria-label="点赞这篇笔记">👍 点赞 <span class="n">76</span></button>
+              <button class="act save" type="button" aria-label="收藏这篇笔记">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="泡芙短视频轻量版 · 自动字幕的断句修正清单">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tag="选题" data-text="选题 小店 探店 上新 模板 轻量短视频">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=70" alt="小店主在店内拍摄点心与饮品上新的短视频素材" loading="lazy" width="600" height="375"></div>
+          <div>
+            <span class="tag">选题</span>
+            <h3>本地小店的一个月选题排期</h3>
+            <p>把一个月拆成四周：第一周上新与原料，第二周顾客反馈，第三周幕后与手作过程，第四周答疑与优惠预告。每周固定两条轻量短视频，用同一套模板保持辨识度，比临时想选题更省力，也更容易被熟客记住。</p>
+            <div class="meta">
+              <button class="act like" type="button" aria-label="点赞这篇笔记">👍 点赞 <span class="n">141</span></button>
+              <button class="act save" type="button" aria-label="收藏这篇笔记">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="泡芙短视频轻量版 · 本地小店的一个月选题排期">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tag="剪辑技巧" data-text="模板 复刻 转场 配乐 卡点 轻量短视频">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=600&q=70" alt="短视频模板中的音轨波形与转场卡点界面" loading="lazy" width="600" height="375"></div>
+          <div>
+            <span class="tag">剪辑技巧</span>
+            <h3>模板复刻时，哪些部分不该照搬</h3>
+            <p>模板保留的是结构与节拍，而不是画面情绪。复刻时建议替换掉转场类型里的花哨堆叠，保留配乐的几个关键卡点即可；镜头时长按自己的素材重新对齐，画面才不会显得生硬。轻量短视频的爽感来自顺，而不是来自多。</p>
+            <div class="meta">
+              <button class="act like" type="button" aria-label="点赞这篇笔记">👍 点赞 <span class="n">58</span></button>
+              <button class="act save" type="button" aria-label="收藏这篇笔记">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="泡芙短视频轻量版 · 模板复刻时哪些部分不该照搬">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tag="省流量" data-text="离线 缓存 草稿 同步 断网 轻量短视频">
+          <div class="pic"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=70" alt="手机上显示离线缓存中的短视频草稿列表" loading="lazy" width="600" height="375"></div>
+          <div>
+            <span class="tag">省流量</span>
+            <h3>离线草稿同步的三个注意点</h3>
+            <p>离线状态下可以放心改时间轴与字幕，但不要中途更换配乐文件，否则同步时会出现音轨长度错位。恢复联网后先看草稿列表的对勾状态，再进入剪辑；若同一草稿在多台设备编辑过，系统会保留两个版本供你选择。</p>
+            <div class="meta">
+              <button class="act like" type="button" aria-label="点赞这篇笔记">👍 点赞 <span class="n">63</span></button>
+              <button class="act save" type="button" aria-label="收藏这篇笔记">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="泡芙短视频轻量版 · 离线草稿同步的三个注意点">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyState" hidden>
+        <strong>没有找到匹配的笔记。</strong>
+        <p>试试更换关键词，或点击“全部”标签查看完整内容。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于泡芙短视频轻量版的常见问题</h2>
+        <p>关于安装、性能、素材与导出，我们整理了创作者最常问的几个问题。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">轻量版和完整版的功能差别大吗？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>完整版的多机位剪辑与专业调色在轻量版中被精简为常用预设，但拍摄、剪辑、字幕、配乐、模板与发布这些高频环节全部保留。轻量短视频的核心流程是完整的，只去掉多数日常创作很少用到的重功能。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">旧手机能流畅运行吗？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>在 4GB 运行内存、三年前发布的中端机型上，1080P 单轨与双轨剪辑均可稳定预览。若同时叠加多层滤镜与特效，建议先导出草稿再继续叠加，避免频繁重渲染。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">省流量模式会影响成片画质吗？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>不会降低成片的有效分辨率。省流策略主要作用于预览与上传阶段的码率分配，导出时仍按你选择的清晰度输出，只是边传边处理，减少一次性的流量峰值。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">自动字幕支持哪些语言和方言？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>目前支持普通话、粤语与川渝方言的自动识别，并可对中英混说做基本切分。识别后建议人工过一遍数字与专有名词，这两类是最常见的偏差来源。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">离线草稿会不会丢失？<span class="arrow" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>草稿在本地与云端各保存一份，离线时写入本地缓存，联网后自动合并。若设备存储不足，系统会优先清理已发布的预览缓存，而不会删除草稿与工程文件。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section id="download">
+    <div class="wrap">
+      <div class="cta">
+        <h2>现在就试试泡芙短视频轻量版</h2>
+        <p>留下邮箱，我们会把各端安装包与一份《轻量短视频节奏手册》一起发给你。安装包 18MB，不占空间，安装即可开始创作。</p>
+        <form class="form" id="subForm" novalidate>
+          <input type="email" id="email" name="email" placeholder="输入你的邮箱地址" aria-label="订阅邮箱" required>
+          <button class="btn btn-primary" type="submit">发送安装包</button>
+        </form>
+        <p class="msg" id="subMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>泡芙短视频轻量版</h4>
+        <p style="font-size:.9rem;color:#B8A8CE;max-width:26em;">以轻量短视频创作为核心，把剪辑、字幕、配乐与发布收进一条动线，让随手拍下的画面更快变成作品。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#scenes">使用场景</a></li>
+          <li><a href="#explore">内容精选</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>创作支持</h4>
+        <ul>
+          <li><a href="#explore">剪辑技巧笔记</a></li>
+          <li><a href="#explore">省流量发布指南</a></li>
+          <li><a href="#download">获取安装包</a></li>
+          <li><a href="#faq">使用答疑</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 泡芙短视频轻量版 · 轻量短视频创作工具</span>
+      <span>内容与数据示例仅供页面展示参考</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "泡芙短视频轻量版",
+  "alternateName": "泡芙短视频轻量版 App",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Android, iOS",
+  "description": "泡芙短视频轻量版是一款极速省流量的轻量短视频创作工具，支持一键剪辑、沉浸播放、离线缓存与智能分镜。",
+  "softwareVersion": "3.6.2",
+  "fileSize": "18MB",
+  "datePublished": "2026-12-03",
+  "inLanguage": "zh-CN",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.7",
+    "ratingCount": "2184"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "泡芙短视频轻量版"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "轻量版和完整版的功能差别大吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "完整版的多机位剪辑与专业调色在轻量版中被精简为常用预设，但拍摄、剪辑、字幕、配乐、模板与发布这些高频环节全部保留。"}
+    },
+    {
+      "@type": "Question",
+      "name": "旧手机能流畅运行吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "在 4GB 运行内存、三年前发布的中端机型上，1080P 单轨与双轨剪辑均可稳定预览。"}
+    },
+    {
+      "@type": "Question",
+      "name": "省流量模式会影响成片画质吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "不会降低成片的有效分辨率，省流策略主要作用于预览与上传阶段的码率分配。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 900){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 600){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 搜索 + 标签筛选 */
+  var input = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
+  var note = document.getElementById('resultNote');
+  var empty = document.getElementById('emptyState');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = (input.value || '').trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var tag = p.getAttribute('data-tag');
+      var text = (p.getAttribute('data-text') + ' ' + p.textContent).toLowerCase();
+      var okTag = (activeTag === '全部') || (tag === activeTag);
+      var okQ = !q || text.indexOf(q) !== -1;
+      var show = okTag && okQ;
+      p.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    note.textContent = q || activeTag !== '全部'
+      ? '筛选结果：共 ' + visible + ' 篇笔记' + (q ? '（关键词：' + input.value.trim() + '）' : '')
+      : '共 ' + visible + ' 篇笔记';
+    empty.hidden = visible !== 0;
+  }
+
+  input.addEventListener('input', applyFilter);
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
+      c.classList.add('active');
+      c.setAttribute('aria-pressed','true');
+      activeTag = c.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 / 收藏 / 复制链接 */
+  document.querySelectorAll('.post').forEach(function(post){
+    var like = post.querySelector('.like');
+    var save = post.querySelector('.save');
+    var copy = post.querySelector('.copy');
+
+    if(like){
+      like.addEventListener('click', function(){
+        var n = like.querySelector('.n');
+        var num = parseInt(n.textContent, 10) || 0;
+        if(like.classList.contains('liked')){
+          like.classList.remove('liked');
+          n.textContent = String(num - 1);
+        } else {
+          like.classList.add('liked');
+          n.textContent = String(num + 1);
+          toast('已点赞，谢谢你的认可');
+        }
+      });
+    }
+
+    if(save){
+      save.addEventListener('click', function(){
+        if(save.classList.contains('saved')){
+          save.classList.remove('saved');
+          save.innerHTML = '☆ 收藏';
+          toast('已取消收藏');
+        } else {
+          save.classList.add('saved');
+          save.innerHTML = '★ 已收藏';
+          toast('已收藏这篇笔记');
+        }
+      });
+    }
+
+    if(copy){
+      copy.addEventListener('click', function(){
+        var link = window.location.href.split('#')[0] + '#explore';
+        var done = function(){ toast('链接已复制到剪贴板'); };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(link).then(done).catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = link;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+          document.body.removeChild(ta);
+        }
+      });
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = '0px';
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var form = document.getElementById('subForm');
+  var email = document.getElementById('email');
+  var msg = document.getElementById('subMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (email.value || '').trim();
+    if(!v){
+      msg.textContent = '请先填写邮箱地址。';
+      email.focus();
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      msg.textContent = '邮箱格式看起来不太对，请再检查一下。';
+      email.focus();
+      return;
+    }
+    msg.textContent = '已记录 ' + v + '，安装包与节奏手册将发往该邮箱。';
+    toast('订阅成功，感谢关注泡芙短视频轻量版');
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
