@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刁眼看天下好看视频_犀利时评短视频_热点观察节目</title>
+<meta name="description" content="刁眼看天下好看视频是聚焦时事热点的犀利短评节目，用独立视角拆解新闻背后逻辑，提供每日精选观察短视频与深度解读。">
+<meta name="keywords" content="刁眼看天下,好看视频,时评短视频,热点观察">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="刁眼看天下好看视频_犀利时评短视频_热点观察节目">
+<meta property="og:description" content="刁眼看天下好看视频，犀利视角看热点，每日精选短评与深度观察。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#14202e;
+  --ink-2:#31404f;
+  --muted:#5d6b7a;
+  --brand:#0f6f7a;
+  --brand-2:#14a3a8;
+  --accent:#e2542e;
+  --gold:#c8952f;
+  --bg:#f4f7f9;
+  --card:#ffffff;
+  --line:#dde5ec;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(16,40,60,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.container{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:66px}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.5px;
+  color:var(--ink);display:flex;align-items:center;gap:.5rem;flex:none;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(15,111,122,.35);
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.42rem .62rem;color:var(--ink);font-size:1.05rem;
+}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.5rem .78rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:.2s;
+}
+.nav a:hover,.nav a.active{background:#e6f3f4;color:var(--brand);text-decoration:none}
+.header-search{display:flex;align-items:center;gap:.4rem;margin-left:.6rem}
+.header-search input{
+  width:150px;padding:.44rem .7rem;border:1px solid var(--line);border-radius:9px;
+  background:var(--bg);font-size:.88rem;color:var(--ink);transition:.2s;
+}
+.header-search input:focus{width:190px;border-color:var(--brand-2);background:#fff}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;color:#eef7f8;overflow:hidden;
+  background:
+    linear-gradient(118deg,rgba(10,38,48,.94) 0%,rgba(15,111,122,.86) 55%,rgba(20,163,168,.72) 100%),
+    url("https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero-inner{padding:clamp(3rem,7vw,5.4rem) 0;display:grid;gap:2rem;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.28;margin:0 0 1rem;font-weight:800;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:#ffd98a}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:#d5e8ea;margin:0 0 1.6rem;max-width:46ch}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.7rem}
+.hero-tags span{
+  font-size:.82rem;padding:.28rem .72rem;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#eaf6f7;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.35rem;border-radius:11px;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;transition:.22s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(226,84,46,.34)}
+.btn-primary:hover{background:#c94420;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#f1fafb;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  border-radius:18px;padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+.hero-card .cap{font-size:.86rem;color:#d9eef0;margin:.8rem 0 0;display:flex;justify-content:space-between;gap:.6rem}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  border-top:1px solid rgba(255,255,255,.2);margin-top:2.4rem;padding-top:1.6rem;
+}
+.hero-stats b{display:block;font-size:clamp(1.2rem,2.4vw,1.7rem);color:#ffd98a;font-weight:800}
+.hero-stats span{font-size:.82rem;color:#cfe4e6}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.6rem,5vw,4.2rem) 0}
+.sec-head{margin-bottom:1.9rem;max-width:70ch}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.6px;
+  color:var(--brand);background:#e2f1f2;padding:.24rem .7rem;border-radius:6px;margin-bottom:.75rem;
+}
+h2{font-size:clamp(1.4rem,2.8vw,2rem);margin:0 0 .6rem;font-weight:800;line-height:1.35}
+h3{font-size:clamp(1.05rem,1.7vw,1.2rem);margin:0 0 .55rem;font-weight:700;line-height:1.45}
+.sec-head p{color:var(--muted);margin:0}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.chip{
+  padding:.42rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-2);font-size:.88rem;font-weight:600;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(15,111,122,.28)}
+
+/* video cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:1.35rem}
+.vcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.25s;box-shadow:0 2px 10px rgba(16,40,60,.04);
+}
+.vcard:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfdfe2}
+.vcard .thumb{position:relative;overflow:hidden;aspect-ratio:16/9;background:#0d3340}
+.vcard .thumb img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.vcard:hover .thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;left:.6rem;top:.6rem;background:rgba(10,38,48,.82);color:#eaf7f8;
+  font-size:.74rem;font-weight:700;padding:.2rem .55rem;border-radius:6px;backdrop-filter:blur(4px);
+}
+.dur{
+  position:absolute;right:.6rem;bottom:.6rem;background:rgba(0,0,0,.72);color:#fff;
+  font-size:.74rem;padding:.14rem .42rem;border-radius:5px;
+}
+.vcard .body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.vcard .body p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.meta-row small{color:var(--muted);font-size:.8rem}
+.actions{display:flex;gap:.4rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.28rem;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-2);border-radius:8px;padding:.26rem .55rem;font-size:.8rem;font-weight:600;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand);background:#f2fbfb}
+.icon-btn[aria-pressed="true"]{background:#fdefe9;border-color:var(--accent);color:#c94420}
+
+/* topics / analysis */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.35rem}
+.topic{
+  background:var(--card);border-radius:var(--radius);border:1px solid var(--line);
+  padding:1.4rem;position:relative;transition:.25s;
+}
+.topic:hover{border-color:#bfdfe2;box-shadow:var(--shadow);transform:translateY(-3px)}
+.topic .num{
+  font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:1.4px;display:block;margin-bottom:.6rem;
+}
+.topic p{color:var(--muted);font-size:.92rem;margin:0}
+.topic-tag{
+  display:inline-block;margin-top:.9rem;font-size:.8rem;color:var(--gold);font-weight:700;
+}
+
+/* highlights list */
+.hl-list{display:grid;gap:1rem}
+.hl{
+  display:grid;grid-template-columns:120px 1fr;gap:1.2rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;
+  transition:.25s;
+}
+.hl:hover{box-shadow:var(--shadow);border-color:#bfdfe2}
+.hl img{width:120px;border-radius:10px;aspect-ratio:16/10;object-fit:cover}
+.hl p{margin:.35rem 0 0;color:var(--muted);font-size:.9rem}
+.hl .k{font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:1px}
+.hl .date{font-size:.78rem;color:var(--muted)}
+
+/* about */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.about-media{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.about-media img{aspect-ratio:4/3;object-fit:cover}
+.about-media figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .9rem;
+  background:linear-gradient(to top,rgba(7,28,36,.88),transparent);color:#eaf6f7;font-size:.86rem;
+}
+.about-text p{color:var(--ink-2);font-size:.95rem}
+.about-text ul{padding-left:1.15rem;color:var(--ink-2);font-size:.94rem}
+.about-text li{margin-bottom:.35rem}
+
+/* faq */
+.faq{display:grid;gap:.75rem;max-width:900px}
+details.qa{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.95rem 1.1rem;transition:.2s;
+}
+details.qa[open]{border-color:#bfdfe2;box-shadow:var(--shadow)}
+details.qa summary{
+  font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;
+  font-size:.98rem;color:var(--ink);
+}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";color:var(--brand);font-weight:800;font-size:1.15rem;line-height:1}
+details.qa[open] summary::after{content:"–"}
+details.qa p{margin:.7rem 0 .1rem;color:var(--muted);font-size:.92rem}
+
+/* subscribe */
+.subscribe{
+  background:linear-gradient(135deg,#0d3b46,#0f6f7a 60%,#14a3a8);color:#eef8f9;
+  border-radius:20px;padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.subscribe h2{color:#fff}
+.subscribe p{color:#d3e9ea;margin:.5rem 0 0}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1 1 190px;padding:.78rem .95rem;border-radius:11px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);color:#fff;font-size:.92rem;
+}
+.sub-form input::placeholder{color:#bfdfe2}
+.sub-form input:focus{outline:none;border-color:#ffd98a;background:rgba(255,255,255,.2)}
+.sub-form button{
+  padding:.78rem 1.5rem;border-radius:11px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:.92rem;transition:.2s;
+}
+.sub-form button:hover{background:#c94420;transform:translateY(-2px)}
+.form-note{font-size:.82rem;color:#c8e4e6;margin-top:.6rem;min-height:1.2rem}
+
+/* footer */
+.site-footer{background:#0b2530;color:#c2d8dc;padding:2.8rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;font-weight:700}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.42rem;font-size:.88rem}
+.site-footer a{color:#a9c9ce}
+.site-footer a:hover{color:#ffd98a}
+.footer-brand p{font-size:.88rem;color:#a9c9ce;max-width:34ch}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  font-size:.82rem;color:#8fb0b6;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:space-between;
+}
+
+/* fab + toast */
+.fab{
+  position:fixed;right:1.1rem;bottom:1.2rem;z-index:70;display:flex;flex-direction:column;gap:.55rem;
+}
+.fab button{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  color:var(--brand);font-size:1.05rem;box-shadow:var(--shadow);display:grid;place-items:center;transition:.2s;
+}
+.fab button:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#0b2530;color:#eaf6f7;padding:.65rem 1.15rem;border-radius:10px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:90;box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .about-wrap{grid-template-columns:1fr}
+  .subscribe{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    margin:0;padding:.6rem 1.1rem 1rem;display:none;box-shadow:var(--shadow);
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.15rem}
+  .nav a{padding:.62rem .7rem}
+  .header-search{margin:.6rem 0 0;width:100%}
+  .header-search input{width:100%;flex:1}
+  .header-search input:focus{width:100%}
+  .header-inner{position:relative}
+}
+@media (max-width:640px){
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:.9rem}
+  .card-grid{grid-template-columns:1fr}
+  .hl{grid-template-columns:1fr}
+  .hl img{width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  .btn-row .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="刁眼看天下好看视频 首页">
+      <span class="logo-mark" aria-hidden="true">刁</span>
+      刁眼看天下
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#videos">精选视频</a></li>
+        <li><a href="#topics">热点观察</a></li>
+        <li><a href="#highlights">榜单速览</a></li>
+        <li><a href="#about">关于节目</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+      <form class="header-search" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="搜索视频／热点词" aria-label="搜索视频">
+        <button class="icon-btn" type="submit">搜索</button>
+      </form>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div class="hero-grid">
+        <div>
+          <h1 id="heroTitle">刁眼看天下好看视频<em>·犀利不绕弯</em></h1>
+          <p class="lead">
+            《刁眼看天下》好看视频栏目，用一只不肯随大流的「刁眼」，把新闻里的弦外之音、数据里的前后矛盾、舆论场上的情绪起伏，拆成三分钟看得懂的短评。每天更新，只讲逻辑，不喊口号。
+          </p>
+          <div class="hero-tags" aria-label="栏目关键词">
+            <span>每日热点短评</span>
+            <span>事件脉络复盘</span>
+            <span>数据口径对照</span>
+            <span>观点交锋纪录</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#videos">看今日精选</a>
+            <a class="btn btn-ghost" href="#about">了解节目理念</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="最新一期推荐">
+          <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=70" alt="刁眼看天下好看视频栏目演播室现场，主播正在对热点新闻进行短评分析" width="900" height="563" loading="lazy">
+          <p class="cap"><span>本期 · 舆论节奏是怎么被带偏的</span><span>06:42</span></p>
+        </aside>
+      </div>
+
+      <div class="hero-stats">
+        <div><b>1,860+</b><span>已更新短评期数</span></div>
+        <div><b>3.2 亿</b><span>累计播放次数</span></div>
+        <div><b>126 位</b><span>常驻观察嘉宾</span></div>
+        <div><b>每日 12:00</b><span>固定更新时段</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" aria-labelledby="videosTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">VIDEO LIBRARY</span>
+        <h2 id="videosTitle">刁眼看天下好看视频 · 精选内容库</h2>
+        <p>按主题筛选你最关心的方向。每一条视频都对应一个可查证的事实链，评论区里欢迎把你的反例丢进来。</p>
+      </div>
+
+      <div class="chips" id="filterChips" role="group" aria-label="按类别筛选视频">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="shizheng" aria-pressed="false">时政观察</button>
+        <button class="chip" data-filter="caijing" aria-pressed="false">财经解读</button>
+        <button class="chip" data-filter="shehui" aria-pressed="false">社会民生</button>
+        <button class="chip" data-filter="keji" aria-pressed="false">科技产业</button>
+        <button class="chip" data-filter="yulun" aria-pressed="false">舆论方法</button>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+
+        <article class="vcard" data-cat="shizheng" data-title="时政观察 议程设置 政策落地">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频时政观察期：镜头呈现新闻发布现场与政策解读字幕" loading="lazy" width="800" height="450">
+            <span class="badge">时政观察</span>
+            <span class="dur">08:15</span>
+          </div>
+          <div class="body">
+            <h3>一份文件从发布到落地，中间到底走了几步</h3>
+            <p>为什么有些政策听起来掷地有声，落到县城的窗口却变了味道？本期用三个真实流程节点，把「逐级传导」这件事拆开给你看。</p>
+            <div class="meta-row">
+              <small>2026-12-03</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="1284" aria-pressed="false"><span class="heart">♡</span><span class="num">1284</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="caijing" data-title="财经解读 口径 数据 财报">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频财经解读期：屏幕上显示涨跌曲线与财报数据对比图" loading="lazy" width="800" height="450">
+            <span class="badge">财经解读</span>
+            <span class="dur">09:03</span>
+          </div>
+          <div class="body">
+            <h3>同一组数字，三种写法，三种结论</h3>
+            <p>同比、环比、剔除假期因素，换个口径结论就翻个面。本期把一份季度报告按四种算法重排，让你看清数字被「打扮」的过程。</p>
+            <div class="meta-row">
+              <small>2026-12-02</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="962" aria-pressed="false"><span class="heart">♡</span><span class="num">962</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="shehui" data-title="社会民生 小区 物业 公共服务">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频民生观察期：老旧小区公共空间实拍，居民日常出行场景" loading="lazy" width="800" height="450">
+            <span class="badge">社会民生</span>
+            <span class="dur">07:28</span>
+          </div>
+          <div class="body">
+            <h3>物业费涨了，服务没涨，问题出在哪儿</h3>
+            <p>把收费单、服务清单和投诉记录三张纸放在一起，很多「说不清」的矛盾立刻有了轮廓。这一期我们替业主把账目摊平。</p>
+            <div class="meta-row">
+              <small>2026-12-01</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="1436" aria-pressed="false"><span class="heart">♡</span><span class="num">1436</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="keji" data-title="科技产业 供应链 技术路线">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频科技产业期：芯片电路特写与产业链示意图" loading="lazy" width="800" height="450">
+            <span class="badge">科技产业</span>
+            <span class="dur">10:12</span>
+          </div>
+          <div class="body">
+            <h3>「突破」这两个字，什么时候才配得上用</h3>
+            <p>实验室指标、中试良率、量产成本，是三件完全不同的事。本期请到两位产线工程师，讲讲从论文到货架之间那道最硬的墙。</p>
+            <div class="meta-row">
+              <small>2026-11-30</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="1721" aria-pressed="false"><span class="heart">♡</span><span class="num">1721</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="yulun" data-title="舆论方法 情绪 传播 标题党">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频舆论方法期：手机屏幕上的热搜话题列表与评论滚动" loading="lazy" width="800" height="450">
+            <span class="badge">舆论方法</span>
+            <span class="dur">06:05</span>
+          </div>
+          <div class="body">
+            <h3>热搜挂了三小时，事实其实还没出来</h3>
+            <p>情绪跑得比事实快，是传播规律，不是道德问题。这一期把一条热搜的上升曲线和信源出现时间叠在一起，看差了多少个小时。</p>
+            <div class="meta-row">
+              <small>2026-11-29</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="1089" aria-pressed="false"><span class="heart">♡</span><span class="num">1089</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="shizheng" data-title="时政观察 会议 决策 信息差">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频会议观察期：圆桌讨论场景与笔记特写" loading="lazy" width="800" height="450">
+            <span class="badge">时政观察</span>
+            <span class="dur">07:51</span>
+          </div>
+          <div class="body">
+            <h3>会议通稿里的「有序」两个字，通常意味着什么</h3>
+            <p>措辞的变化往往比结论更值得读。我们把近五年同类通稿的用词频率做了对照，几个词忽然变多、忽然消失，背后都有节奏。</p>
+            <div class="meta-row">
+              <small>2026-11-28</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="874" aria-pressed="false"><span class="heart">♡</span><span class="num">874</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="caijing" data-title="财经解读 消费 价格 观察">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1473186578172-c141e6798cf4?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频消费观察期：菜市场与超市价格标签对比实拍" loading="lazy" width="800" height="450">
+            <span class="badge">财经解读</span>
+            <span class="dur">08:36</span>
+          </div>
+          <div class="body">
+            <h3>物价指数很温和，为什么你觉得花钱变贵了</h3>
+            <p>平均数掩盖了结构。本期的做法很笨：同一份购物篮，在三个城市、四种渠道各买一次，把差价一条条写出来。</p>
+            <div class="meta-row">
+              <small>2026-11-27</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="1253" aria-pressed="false"><span class="heart">♡</span><span class="num">1253</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="shehui" data-title="社会民生 教育 通勤 城市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频城市生活期：早高峰地铁与通勤人流" loading="lazy" width="800" height="450">
+            <span class="badge">社会民生</span>
+            <span class="dur">06:47</span>
+          </div>
+          <div class="body">
+            <h3>通勤一小时的账，其实没人替你算</h3>
+            <p>房租少八百，通勤多七十分钟，一年下来这笔买卖是赚是亏？本期用计时器和你一起把这笔时间成本算到底。</p>
+            <div class="meta-row">
+              <small>2026-11-26</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="1105" aria-pressed="false"><span class="heart">♡</span><span class="num">1105</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="vcard" data-cat="keji" data-title="科技产业 平台 算法 信息流">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70" alt="刁眼看天下好看视频平台观察期：数据分析界面上展示信息流推荐路径" loading="lazy" width="800" height="450">
+            <span class="badge">科技产业</span>
+            <span class="dur">09:22</span>
+          </div>
+          <div class="body">
+            <h3>你刷到的东西，是被推荐还是被安排</h3>
+            <p>推荐机制并不神秘，可它的目标函数决定了你会看到什么。这一期用一个普通账号做七天的对照实验，记录每一次推送变化。</p>
+            <div class="meta-row">
+              <small>2026-11-25</small>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-likes="1588" aria-pressed="false"><span class="heart">♡</span><span class="num">1588</span></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p id="emptyHint" style="display:none;color:var(--muted);margin-top:1.4rem">没有找到匹配的内容，换一个关键词试试，比如「数据」「舆论」「城市」。</p>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section id="topics" aria-labelledby="topicsTitle" style="background:#eef4f6">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">OBSERVATION</span>
+        <h2 id="topicsTitle">刁眼看天下好看视频的四条观察线索</h2>
+        <p>栏目不做「转发型评论」。每一期都要求自己回答一个具体问题：这条新闻里，谁在说、说什么、为什么这么说、和我们有什么关系。</p>
+      </div>
+      <div class="topic-grid">
+        <article class="topic">
+          <span class="num">线索 01</span>
+          <h3>信源与时间线</h3>
+          <p>先把「谁先说的」搞清楚，再谈内容对错。很多争论其实卡在信源这一层：原始表述被转述三次之后，主语已经换了人。刁眼看天下好看视频习惯用时间轴把消息发生顺序摆出来，让观众自己看到哪一步开始走形。</p>
+          <span class="topic-tag">#事件脉络复盘</span>
+        </article>
+        <article class="topic">
+          <span class="num">线索 02</span>
+          <h3>数据口径与样本</h3>
+          <p>一个百分数能听出多少种意思，取决于它被怎么切分。样本量、统计周期、剔除项，任何一项被隐去，结论的可信度就要打折扣。本期栏目常把原始表格放上屏幕，逐格解释它到底在说什么。</p>
+          <span class="topic-tag">#数据口径对照</span>
+        </article>
+        <article class="topic">
+          <span class="num">线索 03</span>
+          <h3>情绪与表达方式</h3>
+          <p>同一件事，用不同形容词讲出来会引发完全不同的反应。标题里的动词、评论区的用词、配图的取景角度，都在悄悄影响判断。我们把这些「软性因素」单独拎出来讨论，而不只停留在事实层面。</p>
+          <span class="topic-tag">#舆论方法笔记</span>
+        </article>
+        <article class="topic">
+          <span class="num">线索 04</span>
+          <h3>落地方案与代价</h3>
+          <p>任何建议都有成本，说清代价才算完整。栏目在给出判断之后，会补一句：如果要这么做，钱从哪来、时间花在哪、谁承担不便。犀利不等于草率，这是我们给「刁眼」定的边界。</p>
+          <span class="topic-tag">#代价与可行性</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights" aria-labelledby="hlTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">WEEKLY PICKS</span>
+        <h2 id="hlTitle">一周热搜回看 · 栏目重点篇目</h2>
+        <p>过去七天里讨论度最高的六个话题，按栏目完整复盘顺序排列。点开任意一条，都能看到评论区的交锋记录。</p>
+      </div>
+      <div class="hl-list">
+        <article class="hl">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=70" alt="刁眼看天下好看视频重点篇目配图：办公场景中整理新闻材料的手部特写" loading="lazy" width="240" height="150">
+          <div>
+            <span class="k">时政观察</span>
+            <h3>一份征求意见稿，为什么需要读三遍</h3>
+            <p>征求意见稿里的「原则上」「视情况」「鼓励」，是弹性空间也是模糊地带。本期把同一份文件的初稿与终稿逐句对照，标注出七处关键改动。</p>
+            <span class="date">2026-12-02 · 播放 46.8 万</span>
+          </div>
+        </article>
+        <article class="hl">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&q=70" alt="刁眼看天下好看视频重点篇目配图：财务表格与计算器静物" loading="lazy" width="240" height="150">
+          <div>
+            <span class="k">财经解读</span>
+            <h3>年费、服务费、管理费：三种收费的老套路</h3>
+            <p>看起来都不多，加起来却不便宜。本期把三类常见费用换算成年化成本，并且教你如何在合同里快速定位这几个条款。</p>
+            <span class="date">2026-12-01 · 播放 52.3 万</span>
+          </div>
+        </article>
+        <article class="hl">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=400&q=70" alt="刁眼看天下好看视频重点篇目配图：城市主干道车流与晚高峰拥堵" loading="lazy" width="240" height="150">
+          <div>
+            <span class="k">社会民生</span>
+            <h3>限行、错峰、涨停车费，哪一招真的有效</h3>
+            <p>同类措施在不同城市的效果差别很大。本期对比四个城市三年内的拥堵指数曲线，看看哪一项政策的边际效果最先衰减。</p>
+            <span class="date">2026-11-30 · 播放 38.1 万</span>
+          </div>
+        </article>
+        <article class="hl">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=70" alt="刁眼看天下好看视频重点篇目配图：地球网络连接示意与数据光点" loading="lazy" width="240" height="150">
+          <div>
+            <span class="k">科技产业</span>
+            <h3>国产替代这个词，被用得太宽了</h3>
+            <p>替代的层级差别极大，从元器件到整机，从能用到好用，中间隔着好几道关。本期用一张分层图，把「替代」这件事说得更准确。</p>
+            <span class="date">2026-11-29 · 播放 61.4 万</span>
+          </div>
+        </article>
+        <article class="hl">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=400&q=70" alt="刁眼看天下好看视频重点篇目配图：多人讨论会议桌上的资料与笔记" loading="lazy" width="240" height="150">
+          <div>
+            <span class="k">舆论方法</span>
+            <h3>截图传播的三次失真：裁掉、贴字、配图</h3>
+            <p>一张截图从完整对话变成结论句，通常只需要三步操作。本期用原始记录做了还原演示，速度比想象中快得多。</p>
+            <span class="date">2026-11-28 · 播放 33.7 万</span>
+          </div>
+        </article>
+        <article class="hl">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=400&q=70" alt="刁眼看天下好看视频重点篇目配图：教室内的黑板与课桌" loading="lazy" width="240" height="150">
+          <div>
+            <span class="k">社会民生</span>
+            <h3>「双减」之后，家长的时间去哪了</h3>
+            <p>孩子的作业时间减少了，家长的陪伴与接送时间却未必。本期跟踪三十个家庭的作息表，呈现出容易被忽略的那部分变化。</p>
+            <span class="date">2026-11-27 · 播放 44.9 万</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="aboutTitle" style="background:#eef4f6">
+    <div class="container">
+      <div class="about-wrap">
+        <figure class="about-media">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="刁眼看天下好看视频制作团队在审片会上讨论选题，桌面铺满资料" loading="lazy" width="900" height="675">
+          <figcaption>刁眼看天下好看视频 · 选题审片会现场</figcaption>
+        </figure>
+        <div class="about-text">
+          <span class="eyebrow">ABOUT</span>
+          <h2 id="aboutTitle">关于《刁眼看天下好看视频》</h2>
+          <p>
+            《刁眼看天下》是一档以热点短评为核心的内容栏目，在好看视频平台持续更新。所谓「刁眼」，不是挑刺，而是不肯轻易接受现成结论：看到一条新闻，先问它省略了什么；看到一组数据，先问它是谁做的采样；看到一句犀利的批评，也要问它是否足量贴到了问题本身。
+          </p>
+          <p>栏目在制作上坚持三件事：</p>
+          <ul>
+            <li><strong>原稿优先</strong>：引用结论前，先回到原始文本、原始表格或原始录像。</li>
+            <li><strong>标注不确定</strong>：证据不足的部分，明确写出「目前尚无定论」，而不是用语气填满空白。</li>
+            <li><strong>把成本说清</strong>：任何建议都要附带执行条件和代价，避免只提口号不提落地。</li>
+          </ul>
+          <p>
+            正因为这样，刁眼看天下好看视频的评论区常常相当热闹：有反对的，也有补充材料的，还有顺手列出反例的。这些讨论本身也成了节目的第二现场，我们会在后续短评里直接引用观众的修正意见。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">观众常问的几个问题</h2>
+        <p>关于更新节奏、内容尺度、素材来源与投稿方式，这里统一作答。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>刁眼看天下好看视频多久更新一次？</summary>
+          <p>工作日常规更新一期短评，时长集中在 6 至 10 分钟；每周六会增加一期「一周热搜回看」，把当周最值得复盘的四个话题串起来讲。遇到突发重要事件，会在当晚加更一条 3 分钟以内的即时评价。</p>
+        </details>
+        <details class="qa">
+          <summary>为什么栏目老是把结论说得很谨慎？</summary>
+          <p>因为很多事件在当天确实没有完整事实链。刁眼看天下好看视频更愿意先给出「目前能确认的部分」，把尚未证实的部分单独标注出来，等后续信息更新后再做补充解读。犀利指的是视角不绕弯，不是抢在事实之前下判断。</p>
+        </details>
+        <details class="qa">
+          <summary>视频里的数据和图表从哪来？</summary>
+          <p>主要引用公开统计发布、行业年度报告、企业财报附注以及可核验的现场记录。所有图表在视频画面里都会标注来源与统计周期，凡是自行整理的数据，会注明整理方式与样本范围。观众若发现引用错误，欢迎在评论区指出，我们会在下一期开头更正。</p>
+        </details>
+        <details class="qa">
+          <summary>可以投稿选题吗？</summary>
+          <p>可以。栏目长期接收观众提供的线索与选题建议，尤其是能附上第一手材料的那一类。选题通过初审之后，我们会回信确认核实路径；未通过也会说明原因，不会石沉大海。</p>
+        </details>
+        <details class="qa">
+          <summary>评论区里的不同意见会被采纳吗？</summary>
+          <p>会。事实上不少更正就来自评论区：有观众指出现场照片拍摄日期不对，也有人补上了我们未找到的第二份通报。修订内容会在下期片头以「上期更正」的形式说明，这也是这个栏目保持可信度的基本方式。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section aria-labelledby="subTitle">
+    <div class="container">
+      <div class="subscribe">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,.18);color:#ffe6b0">SUBSCRIBE</span>
+          <h2 id="subTitle">订阅每日短评，不错过任何一期</h2>
+          <p>填写邮箱，每个工作日中午我们推送当天选题与关键材料链接，你可以在看视频之前先读事实。</p>
+        </div>
+        <div>
+          <form class="sub-form" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="请输入你的邮箱地址" aria-label="邮箱地址" required>
+            <button type="submit">订阅</button>
+          </form>
+          <p class="form-note" id="subNote" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>刁眼看天下</h4>
+        <p>一只不肯随大流的眼睛，把热点新闻拆成看得懂的逻辑。刁眼看天下好看视频，每日更新短评与观察。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#videos">精选视频</a></li>
+          <li><a href="#topics">热点观察</a></li>
+          <li><a href="#highlights">榜单速览</a></li>
+          <li><a href="#about">关于节目</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容专题</h4>
+        <ul>
+          <li><a href="#videos">时政观察</a></li>
+          <li><a href="#videos">财经解读</a></li>
+          <li><a href="#videos">社会民生</a></li>
+          <li><a href="#videos">科技产业</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与合作</h4>
+        <ul>
+          <li><a href="#faq">选题投稿</a></li>
+          <li><a href="#faq">更正与反馈</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><button class="icon-btn" id="copyLinkBtn" style="margin-top:.3rem">复制本页链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 刁眼看天下好看视频 · 时事观察短评栏目</span>
+      <span>内容以公开资料整理与栏目观察为主，引用请注明出处</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab" aria-label="页面快捷操作">
+  <button id="toTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"刁眼看天下好看视频",
+      "url":"https://example.com/diaoyan-kan-tianxia",
+      "inLanguage":"zh-CN",
+      "description":"刁眼看天下好看视频是聚焦时事热点的犀利短评节目，用独立视角拆解新闻背后逻辑。",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://example.com/diaoyan-kan-tianxia?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"刁眼看天下",
+      "url":"https://example.com/diaoyan-kan-tianxia",
+      "description":"《刁眼看天下》是每日更新的时事观察短评栏目，内容覆盖时政观察、财经解读、社会民生与科技产业。",
+      "foundingDate":"2021-03-08"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"刁眼看天下好看视频多久更新一次？",
+          "acceptedAnswer":{
+            "@type":"Answer",
+            "text":"工作日常规更新一期短评，时长集中在 6 至 10 分钟，每周六增加一期一周热搜回看，突发重要事件当晚加更短评。"
+          }
+        },
+        {
+          "@type":"Question",
+          "name":"视频里的数据和图表从哪来？",
+          "acceptedAnswer":{
+            "@type":"Answer",
+            "text":"主要引用公开统计发布、行业年度报告、企业财报附注与可核验的现场记录，图表均标注来源与统计周期。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* ---------- mobile nav ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 820){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰';
+      }
+    });
+  });
+
+  /* ---------- active nav highlight ---------- */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+
+  /* ---------- video filter ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterChips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .vcard'));
+  var emptyHint = document.getElementById('emptyHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyHint.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  /* ---------- search ---------- */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = searchInput.value.trim();
+    if(!q){ toast('请输入关键词后再搜索'); return; }
+    applyFilter();
+    var visible = cards.filter(function(c){ return c.style.display !== 'none'; }).length;
+    if(visible > 0){
+      toast('找到 ' + visible + ' 条与「' + q + '」相关的视频');
+      document.getElementById('videos').scrollIntoView({behavior:'smooth'});
+    } else {
+      toast('暂未找到与「' + q + '」匹配的内容，试试「数据」或「舆论」');
+    }
+  });
+
+  /* ---------- like ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var heart = btn.querySelector('.heart');
+      var base = parseInt(btn.dataset.likes, 10);
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if(on){
+        btn.setAttribute('aria-pressed','false');
+        heart.textContent = '♡';
+        numEl.textContent = base;
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        heart.textContent = '♥';
+        numEl.textContent = base + 1;
+        toast('已为这期刁眼看天下好看视频点赞');
+      }
+    });
+  });
+
+  /* ---------- favorite ---------- */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if(on){
+        btn.setAttribute('aria-pressed','false');
+        btn.textContent = '☆ 收藏';
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        btn.textContent = '★ 已收藏';
+        toast('已加入你的收藏夹');
+      }
+    });
+  });
+
+  /* ---------- subscribe ---------- */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subNote = document.getElementById('subNote');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if(!ok){
+      subNote.textContent = '邮箱格式看起来不太对，请检查后重试。';
+      subNote.style.color = '#ffd98a';
+      subEmail.focus();
+      return;
+    }
+    subNote.textContent = '订阅成功！每日短评将在工作日中午发送至 ' + val;
+    subNote.style.color = '#bff0d2';
+    subEmail.value = '';
+    toast('订阅成功，感谢关注刁眼看天下好看视频');
+  });
+
+  /* ---------- copy link ---------- */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ toast('本页链接已复制到剪贴板'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- back to top ---------- */
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
